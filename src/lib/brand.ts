@@ -16,9 +16,9 @@ export const BRAND = {
     '本站為非官方、非營利之玩家社群紀念與資料整理站點；遊戲相關名稱、圖像與著作權均歸原權利人所有。',
   nav: [
     {
-      label: '角色舞台',
+      label: '主要角色',
       href: '/characters',
-      subtitle: '同乘者檔案｜在都市夜色中相遇的那些人',
+      subtitle: '圍繞着消滅都市的人們',
     },
     {
       label: '劇情整理',

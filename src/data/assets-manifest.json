@@ -47,534 +47,674 @@
     "char.takuya.full": {
       "id": "char.takuya.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "拓也（專業運輸員）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/images/takuya-pc.png",
+      "alt": "拓也 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "拓也 角色舞台直式立繪槽位"
+      "label": "拓也 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.takuya.icon": {
       "id": "char.takuya.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "拓也（專業運輸員）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/images/takuya-pc.png",
+      "alt": "拓也 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 16
       },
-      "label": "拓也 底部輪播 1:1 頭像槽位"
+      "label": "拓也 輪播頭像"
     },
     "char.yuki.full": {
       "id": "char.yuki.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "小雪（唯一生還的少女）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/images/yuki-pc.png",
+      "alt": "小雪 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "小雪 角色舞台直式立繪槽位"
+      "label": "小雪 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.yuki.icon": {
       "id": "char.yuki.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "小雪（唯一生還的少女）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/images/yuki-pc.png",
+      "alt": "小雪 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 14
       },
-      "label": "小雪 底部輪播 1:1 頭像槽位"
-    },
-    "char.soma.full": {
-      "id": "char.soma.full",
-      "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "蒼真（小雪的弟弟）直式去背立繪佔位圖",
-      "width": 1024,
-      "height": 1440,
-      "focalPoint": {
-        "x": 50,
-        "y": 24
-      },
-      "label": "蒼真 角色舞台直式立繪槽位"
-    },
-    "char.soma.icon": {
-      "id": "char.soma.icon",
-      "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "蒼真（小雪的弟弟）底部輪播頭像佔位圖",
-      "width": 128,
-      "height": 128,
-      "focalPoint": {
-        "x": 50,
-        "y": 35
-      },
-      "label": "蒼真 底部輪播 1:1 頭像槽位"
-    },
-    "char.geek.full": {
-      "id": "char.geek.full",
-      "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "極客（天才駭客）直式去背立繪佔位圖",
-      "width": 1024,
-      "height": 1440,
-      "focalPoint": {
-        "x": 50,
-        "y": 24
-      },
-      "label": "極客 角色舞台直式立繪槽位"
-    },
-    "char.geek.icon": {
-      "id": "char.geek.icon",
-      "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "極客（天才駭客）底部輪播頭像佔位圖",
-      "width": 128,
-      "height": 128,
-      "focalPoint": {
-        "x": 50,
-        "y": 35
-      },
-      "label": "極客 底部輪播 1:1 頭像槽位"
+      "label": "小雪 輪播頭像"
     },
     "char.researcher.full": {
       "id": "char.researcher.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "調查員（情資與事件追蹤者）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_01.png",
+      "alt": "調查員 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "調查員 角色舞台直式立繪槽位"
+      "label": "調查員 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.researcher.icon": {
       "id": "char.researcher.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "調查員（情資與事件追蹤者）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_01.png",
+      "alt": "調查員 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "調查員 底部輪播 1:1 頭像槽位"
+      "label": "調查員 輪播頭像"
     },
-    "char.taiyo.full": {
-      "id": "char.taiyo.full",
+    "char.geek.full": {
+      "id": "char.geek.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "太陽（失落世界的關鍵少年）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_02.png",
+      "alt": "極客 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "太陽 角色舞台直式立繪槽位"
+      "label": "極客 官方立繪（shoumetsu-0.wfs.games）"
     },
-    "char.taiyo.icon": {
-      "id": "char.taiyo.icon",
+    "char.geek.icon": {
+      "id": "char.geek.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "太陽（失落世界的關鍵少年）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_02.png",
+      "alt": "極客 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "太陽 底部輪播 1:1 頭像槽位"
+      "label": "極客 輪播頭像"
     },
-    "char.kikyo.full": {
-      "id": "char.kikyo.full",
+    "char.headhunter.full": {
+      "id": "char.headhunter.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "桔梗（神祕組織關係人）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_03.png",
+      "alt": "獵頭者 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "桔梗 角色舞台直式立繪槽位"
+      "label": "獵頭者 官方立繪（shoumetsu-0.wfs.games）"
     },
-    "char.kikyo.icon": {
-      "id": "char.kikyo.icon",
+    "char.headhunter.icon": {
+      "id": "char.headhunter.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "桔梗（神祕組織關係人）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_03.png",
+      "alt": "獵頭者 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "桔梗 底部輪播 1:1 頭像槽位"
+      "label": "獵頭者 輪播頭像"
+    },
+    "char.scientist.full": {
+      "id": "char.scientist.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_04.png",
+      "alt": "研究者 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "研究者 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.scientist.icon": {
+      "id": "char.scientist.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_04.png",
+      "alt": "研究者 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "研究者 輪播頭像"
     },
     "char.suzuna.full": {
       "id": "char.suzuna.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "菘（特務與戰場支援者）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha02_img_01.png",
+      "alt": "菘 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "菘 角色舞台直式立繪槽位"
+      "label": "菘 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.suzuna.icon": {
       "id": "char.suzuna.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "菘（特務與戰場支援者）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha02_img_01.png",
+      "alt": "菘 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "菘 底部輪播 1:1 頭像槽位"
+      "label": "菘 輪播頭像"
     },
     "char.chief.full": {
       "id": "char.chief.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "主任（機關高層指揮者）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha02_img_02.png",
+      "alt": "主任 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "主任 角色舞台直式立繪槽位"
+      "label": "主任 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.chief.icon": {
       "id": "char.chief.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "主任（機關高層指揮者）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha02_img_02.png",
+      "alt": "主任 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "主任 底部輪播 1:1 頭像槽位"
+      "label": "主任 輪播頭像"
     },
-    "char.mystery_k.full": {
-      "id": "char.mystery_k.full",
+    "char.kikyo.full": {
+      "id": "char.kikyo.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "謎之男（窺視消滅真相的幕後者）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha02_img_03.png",
+      "alt": "桔梗 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "謎之男 角色舞台直式立繪槽位"
+      "label": "桔梗 官方立繪（shoumetsu-0.wfs.games）"
     },
-    "char.mystery_k.icon": {
-      "id": "char.mystery_k.icon",
+    "char.kikyo.icon": {
+      "id": "char.kikyo.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "謎之男（窺視消滅真相的幕後者）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha02_img_03.png",
+      "alt": "桔梗 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "謎之男 底部輪播 1:1 頭像槽位"
-    },
-    "char.sora.full": {
-      "id": "char.sora.full",
-      "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "小空（Afterlost 平行線少女）直式去背立繪佔位圖",
-      "width": 1024,
-      "height": 1440,
-      "focalPoint": {
-        "x": 50,
-        "y": 24
-      },
-      "label": "小空 角色舞台直式立繪槽位"
-    },
-    "char.sora.icon": {
-      "id": "char.sora.icon",
-      "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "小空（Afterlost 平行線少女）底部輪播頭像佔位圖",
-      "width": 128,
-      "height": 128,
-      "focalPoint": {
-        "x": 50,
-        "y": 35
-      },
-      "label": "小空 底部輪播 1:1 頭像槽位"
-    },
-    "char.akira.full": {
-      "id": "char.akira.full",
-      "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "明（代表火屬性念靈）直式去背立繪佔位圖",
-      "width": 1024,
-      "height": 1440,
-      "focalPoint": {
-        "x": 50,
-        "y": 24
-      },
-      "label": "明 角色舞台直式立繪槽位"
-    },
-    "char.akira.icon": {
-      "id": "char.akira.icon",
-      "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "明（代表火屬性念靈）底部輪播頭像佔位圖",
-      "width": 128,
-      "height": 128,
-      "focalPoint": {
-        "x": 50,
-        "y": 35
-      },
-      "label": "明 底部輪播 1:1 頭像槽位"
+      "label": "桔梗 輪播頭像"
     },
     "char.yoshiaki.full": {
       "id": "char.yoshiaki.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "義明（背負過往的念靈）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha03_img_01.png",
+      "alt": "義明 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "義明 角色舞台直式立繪槽位"
+      "label": "義明 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.yoshiaki.icon": {
       "id": "char.yoshiaki.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "義明（背負過往的念靈）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha03_img_01.png",
+      "alt": "義明 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "義明 底部輪播 1:1 頭像槽位"
+      "label": "義明 輪播頭像"
+    },
+    "char.akira.full": {
+      "id": "char.akira.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha03_img_02.png",
+      "alt": "明 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "明 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.akira.icon": {
+      "id": "char.akira.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha03_img_02.png",
+      "alt": "明 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "明 輪播頭像"
     },
     "char.mirai.full": {
       "id": "char.mirai.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "未來（懷抱思念的念靈）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha03_img_03.png",
+      "alt": "未來 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "未來 角色舞台直式立繪槽位"
+      "label": "未來 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.mirai.icon": {
       "id": "char.mirai.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "未來（懷抱思念的念靈）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha03_img_03.png",
+      "alt": "未來 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "未來 底部輪播 1:1 頭像槽位"
+      "label": "未來 輪播頭像"
     },
     "char.tsubasa.full": {
       "id": "char.tsubasa.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "翼（怪盜團團長）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_01.png",
+      "alt": "翼 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "翼 角色舞台直式立繪槽位"
+      "label": "翼 官方立繪（shoumetsu-0.wfs.games）"
     },
     "char.tsubasa.icon": {
       "id": "char.tsubasa.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "翼（怪盜團團長）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_01.png",
+      "alt": "翼 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "翼 底部輪播 1:1 頭像槽位"
+      "label": "翼 輪播頭像"
     },
-    "char.rena.full": {
-      "id": "char.rena.full",
+    "char.sumire.full": {
+      "id": "char.sumire.full",
       "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "蕾娜（SPR5 偶像陣營成員）直式去背立繪佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_02.png",
+      "alt": "菫 官方直式去背立繪",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
-        "y": 24
+        "y": 100
       },
-      "label": "蕾娜 角色舞台直式立繪槽位"
+      "label": "菫 官方立繪（shoumetsu-0.wfs.games）"
     },
-    "char.rena.icon": {
-      "id": "char.rena.icon",
+    "char.sumire.icon": {
+      "id": "char.sumire.icon",
       "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "蕾娜（SPR5 偶像陣營成員）底部輪播頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_02.png",
+      "alt": "菫 角色頭像縮圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
-        "y": 35
+        "y": 12
       },
-      "label": "蕾娜 底部輪播 1:1 頭像槽位"
+      "label": "菫 輪播頭像"
+    },
+    "char.yayoi.full": {
+      "id": "char.yayoi.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_03.png",
+      "alt": "彌生 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "彌生 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.yayoi.icon": {
+      "id": "char.yayoi.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_03.png",
+      "alt": "彌生 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "彌生 輪播頭像"
+    },
+    "char.rui.full": {
+      "id": "char.rui.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_04.png",
+      "alt": "路易 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "路易 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.rui.icon": {
+      "id": "char.rui.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha04_img_04.png",
+      "alt": "路易 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "路易 輪播頭像"
+    },
+    "char.rena.full": {
+      "id": "char.rena.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_01.png",
+      "alt": "蕾娜 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "蕾娜 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.rena.icon": {
+      "id": "char.rena.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_01.png",
+      "alt": "蕾娜 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "蕾娜 輪播頭像"
+    },
+    "char.nami.full": {
+      "id": "char.nami.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_02.png",
+      "alt": "波 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "波 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.nami.icon": {
+      "id": "char.nami.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_02.png",
+      "alt": "波 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "波 輪播頭像"
+    },
+    "char.homura.full": {
+      "id": "char.homura.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_03.png",
+      "alt": "焰 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "焰 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.homura.icon": {
+      "id": "char.homura.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_03.png",
+      "alt": "焰 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "焰 輪播頭像"
+    },
+    "char.haruka.full": {
+      "id": "char.haruka.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_04.png",
+      "alt": "遙 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "遙 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.haruka.icon": {
+      "id": "char.haruka.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_04.png",
+      "alt": "遙 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "遙 輪播頭像"
+    },
+    "char.yua.full": {
+      "id": "char.yua.full",
+      "slot": "showcase_full",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_05.png",
+      "alt": "由愛 官方直式去背立繪",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 100
+      },
+      "label": "由愛 官方立繪（shoumetsu-0.wfs.games）"
+    },
+    "char.yua.icon": {
+      "id": "char.yua.icon",
+      "slot": "unit_icon",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha05_img_05.png",
+      "alt": "由愛 角色頭像縮圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 12
+      },
+      "label": "由愛 輪播頭像"
     },
     "char.takuya.avatar": {
       "id": "char.takuya.avatar",
       "slot": "dialog_avatar",
-      "status": "placeholder",
-      "src": "/placeholders/dialog_avatar.svg",
-      "alt": "拓也 劇情對話頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/images/takuya-pc.png",
+      "alt": "拓也 劇情對話頭像",
       "width": 256,
       "height": 256,
       "focalPoint": {
         "x": 50,
-        "y": 40
+        "y": 14
       },
-      "label": "拓也 劇情對話卡片頭像槽位"
+      "label": "拓也 劇情對話卡片頭像"
     },
     "char.yuki.avatar": {
       "id": "char.yuki.avatar",
       "slot": "dialog_avatar",
-      "status": "placeholder",
-      "src": "/placeholders/dialog_avatar.svg",
-      "alt": "小雪 劇情對話頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/images/yuki-pc.png",
+      "alt": "小雪 劇情對話頭像",
       "width": 256,
       "height": 256,
       "focalPoint": {
         "x": 50,
-        "y": 40
+        "y": 14
       },
-      "label": "小雪 劇情對話卡片頭像槽位"
+      "label": "小雪 劇情對話卡片頭像"
     },
     "char.geek.avatar": {
       "id": "char.geek.avatar",
       "slot": "dialog_avatar",
-      "status": "placeholder",
-      "src": "/placeholders/dialog_avatar.svg",
-      "alt": "極客 劇情對話頭像佔位圖",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_02.png",
+      "alt": "極客 劇情對話頭像",
       "width": 256,
       "height": 256,
       "focalPoint": {
         "x": 50,
-        "y": 40
+        "y": 14
       },
-      "label": "極客 劇情對話卡片頭像槽位"
+      "label": "極客 劇情對話卡片頭像"
+    },
+    "char.researcher.avatar": {
+      "id": "char.researcher.avatar",
+      "slot": "dialog_avatar",
+      "status": "ready",
+      "src": "https://shoumetsu-0.wfs.games/character/assets/images/character/cha01_img_01.png",
+      "alt": "調查員 劇情對話頭像",
+      "width": 256,
+      "height": 256,
+      "focalPoint": {
+        "x": 50,
+        "y": 14
+      },
+      "label": "調查員 劇情對話卡片頭像"
     },
     "char.soma.avatar": {
       "id": "char.soma.avatar",
       "slot": "dialog_avatar",
       "status": "placeholder",
       "src": "/placeholders/dialog_avatar.svg",
-      "alt": "蒼真 劇情對話頭像佔位圖",
+      "alt": "蒼真 劇情對話頭像",
       "width": 256,
       "height": 256,
       "focalPoint": {
         "x": 50,
-        "y": 40
+        "y": 14
       },
-      "label": "蒼真 劇情對話卡片頭像槽位"
+      "label": "蒼真 劇情對話卡片頭像"
     },
     "char.taiyo.avatar": {
       "id": "char.taiyo.avatar",
       "slot": "dialog_avatar",
       "status": "placeholder",
       "src": "/placeholders/dialog_avatar.svg",
-      "alt": "太陽 劇情對話頭像佔位圖",
+      "alt": "太陽 劇情對話頭像",
       "width": 256,
       "height": 256,
       "focalPoint": {
         "x": 50,
-        "y": 40
+        "y": 14
       },
-      "label": "太陽 劇情對話卡片頭像槽位"
-    },
-    "char.researcher.avatar": {
-      "id": "char.researcher.avatar",
-      "slot": "dialog_avatar",
-      "status": "placeholder",
-      "src": "/placeholders/dialog_avatar.svg",
-      "alt": "調查員 劇情對話頭像佔位圖",
-      "width": 256,
-      "height": 256,
-      "focalPoint": {
-        "x": 50,
-        "y": 40
-      },
-      "label": "調查員 劇情對話卡片頭像槽位"
+      "label": "太陽 劇情對話卡片頭像"
     },
     "unit.sample_001.icon": {
       "id": "unit.sample_001.icon",

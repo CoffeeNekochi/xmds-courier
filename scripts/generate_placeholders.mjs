@@ -8,6 +8,8 @@ const ROOT = resolve(__dirname, '..');
 const PLACEHOLDERS_DIR = resolve(ROOT, 'public/placeholders');
 const MANIFEST_PATH = resolve(ROOT, 'src/data/assets-manifest.json');
 
+const WFS_BASE = 'https://shoumetsu-0.wfs.games';
+
 /** @param {keyof typeof SLOT_SPECS} slot */
 function buildPlaceholderSvg(slot) {
   const { width, height, ratio, label } = SLOT_SPECS[slot];
@@ -71,32 +73,41 @@ function buildPlaceholderSvg(slot) {
 `;
 }
 
-const CORE_CHARACTER_SLUGS = [
-  { slug: 'takuya', name: '拓也', role: '專業運輸員' },
-  { slug: 'yuki', name: '小雪', role: '唯一生還的少女' },
-  { slug: 'soma', name: '蒼真', role: '小雪的弟弟' },
-  { slug: 'geek', name: '極客', role: '天才駭客' },
-  { slug: 'researcher', name: '調查員', role: '情資與事件追蹤者' },
-  { slug: 'taiyo', name: '太陽', role: '失落世界的關鍵少年' },
-  { slug: 'kikyo', name: '桔梗', role: '神祕組織關係人' },
-  { slug: 'suzuna', name: '菘', role: '特務與戰場支援者' },
-  { slug: 'chief', name: '主任', role: '機關高層指揮者' },
-  { slug: 'mystery_k', name: '謎之男', role: '窺視消滅真相的幕後者' },
-  { slug: 'sora', name: '小空', role: 'Afterlost 平行線少女' },
-  { slug: 'akira', name: '明', role: '代表火屬性念靈' },
-  { slug: 'yoshiaki', name: '義明', role: '背負過往的念靈' },
-  { slug: 'mirai', name: '未來', role: '懷抱思念的念靈' },
-  { slug: 'tsubasa', name: '翼', role: '怪盜團團長' },
-  { slug: 'rena', name: '蕾娜', role: 'SPR5 偶像陣營成員' },
+/**
+ * 21 official Shoumetsu Toshi 0. main characters:
+ * Takuya + Yuki (official top page PNGs) + 19 characters from shoumetsu-0.wfs.games/character/
+ */
+const OFFICIAL_MAIN_CHARACTERS = [
+  { slug: 'takuya', name: '拓也', src: `${WFS_BASE}/images/takuya-pc.png`, iconY: 16 },
+  { slug: 'yuki', name: '小雪', src: `${WFS_BASE}/images/yuki-pc.png`, iconY: 14 },
+  { slug: 'researcher', name: '調查員', src: `${WFS_BASE}/character/assets/images/character/cha01_img_01.png`, iconY: 12 },
+  { slug: 'geek', name: '極客', src: `${WFS_BASE}/character/assets/images/character/cha01_img_02.png`, iconY: 12 },
+  { slug: 'headhunter', name: '獵頭者', src: `${WFS_BASE}/character/assets/images/character/cha01_img_03.png`, iconY: 12 },
+  { slug: 'scientist', name: '研究者', src: `${WFS_BASE}/character/assets/images/character/cha01_img_04.png`, iconY: 12 },
+  { slug: 'suzuna', name: '菘', src: `${WFS_BASE}/character/assets/images/character/cha02_img_01.png`, iconY: 12 },
+  { slug: 'chief', name: '主任', src: `${WFS_BASE}/character/assets/images/character/cha02_img_02.png`, iconY: 12 },
+  { slug: 'kikyo', name: '桔梗', src: `${WFS_BASE}/character/assets/images/character/cha02_img_03.png`, iconY: 12 },
+  { slug: 'yoshiaki', name: '義明', src: `${WFS_BASE}/character/assets/images/character/cha03_img_01.png`, iconY: 12 },
+  { slug: 'akira', name: '明', src: `${WFS_BASE}/character/assets/images/character/cha03_img_02.png`, iconY: 12 },
+  { slug: 'mirai', name: '未來', src: `${WFS_BASE}/character/assets/images/character/cha03_img_03.png`, iconY: 12 },
+  { slug: 'tsubasa', name: '翼', src: `${WFS_BASE}/character/assets/images/character/cha04_img_01.png`, iconY: 12 },
+  { slug: 'sumire', name: '菫', src: `${WFS_BASE}/character/assets/images/character/cha04_img_02.png`, iconY: 12 },
+  { slug: 'yayoi', name: '彌生', src: `${WFS_BASE}/character/assets/images/character/cha04_img_03.png`, iconY: 12 },
+  { slug: 'rui', name: '路易', src: `${WFS_BASE}/character/assets/images/character/cha04_img_04.png`, iconY: 12 },
+  { slug: 'rena', name: '蕾娜', src: `${WFS_BASE}/character/assets/images/character/cha05_img_01.png`, iconY: 12 },
+  { slug: 'nami', name: '波', src: `${WFS_BASE}/character/assets/images/character/cha05_img_02.png`, iconY: 12 },
+  { slug: 'homura', name: '焰', src: `${WFS_BASE}/character/assets/images/character/cha05_img_03.png`, iconY: 12 },
+  { slug: 'haruka', name: '遙', src: `${WFS_BASE}/character/assets/images/character/cha05_img_04.png`, iconY: 12 },
+  { slug: 'yua', name: '由愛', src: `${WFS_BASE}/character/assets/images/character/cha05_img_05.png`, iconY: 12 },
 ];
 
 const DIALOG_AVATAR_SLUGS = [
-  { slug: 'takuya', name: '拓也' },
-  { slug: 'yuki', name: '小雪' },
-  { slug: 'geek', name: '極客' },
-  { slug: 'soma', name: '蒼真' },
-  { slug: 'taiyo', name: '太陽' },
-  { slug: 'researcher', name: '調查員' },
+  { slug: 'takuya', name: '拓也', readySrc: `${WFS_BASE}/images/takuya-pc.png` },
+  { slug: 'yuki', name: '小雪', readySrc: `${WFS_BASE}/images/yuki-pc.png` },
+  { slug: 'geek', name: '極客', readySrc: `${WFS_BASE}/character/assets/images/character/cha01_img_02.png` },
+  { slug: 'researcher', name: '調查員', readySrc: `${WFS_BASE}/character/assets/images/character/cha01_img_01.png` },
+  { slug: 'soma', name: '蒼真', readySrc: null },
+  { slug: 'taiyo', name: '太陽', readySrc: null },
 ];
 
 const SEED_ASSETS = [
@@ -133,40 +144,40 @@ const SEED_ASSETS = [
     focalPoint: { x: 50, y: 45 },
     label: '動畫專區與製作總監的信主視覺槽位',
   },
-  ...CORE_CHARACTER_SLUGS.flatMap((ch) => [
+  ...OFFICIAL_MAIN_CHARACTERS.flatMap((ch) => [
     {
       id: `char.${ch.slug}.full`,
       slot: 'showcase_full',
-      status: 'placeholder',
-      src: '/placeholders/showcase_full.svg',
-      alt: `${ch.name}（${ch.role}）直式去背立繪佔位圖`,
+      status: 'ready',
+      src: ch.src,
+      alt: `${ch.name} 官方直式去背立繪`,
       width: SLOT_SPECS.showcase_full.width,
       height: SLOT_SPECS.showcase_full.height,
-      focalPoint: { x: 50, y: 24 },
-      label: `${ch.name} 角色舞台直式立繪槽位`,
+      focalPoint: { x: 50, y: 100 },
+      label: `${ch.name} 官方立繪（shoumetsu-0.wfs.games）`,
     },
     {
       id: `char.${ch.slug}.icon`,
       slot: 'unit_icon',
-      status: 'placeholder',
-      src: '/placeholders/unit_icon.svg',
-      alt: `${ch.name}（${ch.role}）底部輪播頭像佔位圖`,
+      status: 'ready',
+      src: ch.src,
+      alt: `${ch.name} 角色頭像縮圖`,
       width: SLOT_SPECS.unit_icon.width,
       height: SLOT_SPECS.unit_icon.height,
-      focalPoint: { x: 50, y: 35 },
-      label: `${ch.name} 底部輪播 1:1 頭像槽位`,
+      focalPoint: { x: 50, y: ch.iconY },
+      label: `${ch.name} 輪播頭像`,
     },
   ]),
   ...DIALOG_AVATAR_SLUGS.map((ch) => ({
     id: `char.${ch.slug}.avatar`,
     slot: 'dialog_avatar',
-    status: 'placeholder',
-    src: '/placeholders/dialog_avatar.svg',
-    alt: `${ch.name} 劇情對話頭像佔位圖`,
+    status: ch.readySrc ? 'ready' : 'placeholder',
+    src: ch.readySrc ?? '/placeholders/dialog_avatar.svg',
+    alt: `${ch.name} 劇情對話頭像`,
     width: SLOT_SPECS.dialog_avatar.width,
     height: SLOT_SPECS.dialog_avatar.height,
-    focalPoint: { x: 50, y: 40 },
-    label: `${ch.name} 劇情對話卡片頭像槽位`,
+    focalPoint: { x: 50, y: 14 },
+    label: `${ch.name} 劇情對話卡片頭像`,
   })),
   {
     id: 'unit.sample_001.icon',
@@ -190,29 +201,24 @@ function main() {
     writeFileSync(svgPath, buildPlaceholderSvg(/** @type {keyof typeof SLOT_SPECS} */ (slot)), 'utf8');
   }
 
+  // Keep only seed-managed entries cleanly so removed old draft slugs do not linger
   /** @type {Record<string, any>} */
-  let existingReady = {};
+  const assetsRecord = {};
+  for (const entry of SEED_ASSETS) {
+    assetsRecord[entry.id] = entry;
+  }
+
+  // Preserve any external M2 ready unit entries if present in the future
   if (existsSync(MANIFEST_PATH)) {
     try {
       const parsed = AssetsManifestSchema.parse(JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')));
       for (const [id, entry] of Object.entries(parsed.assets)) {
-        if (entry.status === 'ready') {
-          existingReady[id] = entry;
+        if (entry.status === 'ready' && id.startsWith('unit.') && !assetsRecord[id]) {
+          assetsRecord[id] = entry;
         }
       }
     } catch {
-      existingReady = {};
-    }
-  }
-
-  /** @type {Record<string, any>} */
-  const assetsRecord = {};
-  for (const entry of SEED_ASSETS) {
-    assetsRecord[entry.id] = existingReady[entry.id] ?? entry;
-  }
-  for (const [id, entry] of Object.entries(existingReady)) {
-    if (!assetsRecord[id]) {
-      assetsRecord[id] = entry;
+      // ignore invalid legacy manifest
     }
   }
 

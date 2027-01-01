@@ -2,11 +2,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GameAsset } from '@/components/common/GameAsset';
 import {
-  ATTRIBUTE_COLOR_VAR,
-  CORE_CHARACTERS,
-  FACTION_TABS,
-  type CharacterFaction,
-  type CoreCharacter,
+  CHARACTER_GROUP_TABS,
+  MAIN_CHARACTERS,
+  type CharacterGroup,
+  type MainCharacter,
 } from '@/data/characters';
 import { cn } from '@/lib/cn';
 
@@ -16,8 +15,8 @@ function findInitialSlug(): string | null {
 }
 
 export function CharacterStage() {
-  const [faction, setFaction] = useState<'all' | CharacterFaction>('all');
-  const [activeSlug, setActiveSlug] = useState<string>(CORE_CHARACTERS[0].slug);
+  const [group, setGroup] = useState<'all' | CharacterGroup>('all');
+  const [activeSlug, setActiveSlug] = useState<string>(MAIN_CHARACTERS[0].slug);
   const [direction, setDirection] = useState<number>(1);
   const reducedMotion = useReducedMotion();
   const touchStartX = useRef<number | null>(null);
@@ -25,24 +24,24 @@ export function CharacterStage() {
 
   useEffect(() => {
     const slug = findInitialSlug();
-    if (slug && CORE_CHARACTERS.some((c) => c.slug === slug)) {
+    if (slug && MAIN_CHARACTERS.some((c) => c.slug === slug)) {
       setActiveSlug(slug);
     }
   }, []);
 
   const filteredList = useMemo(
     () =>
-      faction === 'all'
-        ? CORE_CHARACTERS
-        : CORE_CHARACTERS.filter((c) => c.faction === faction),
-    [faction],
+      group === 'all'
+        ? MAIN_CHARACTERS
+        : MAIN_CHARACTERS.filter((c) => c.group === group),
+    [group],
   );
 
   const index = Math.max(
     0,
     filteredList.findIndex((c) => c.slug === activeSlug),
   );
-  const current: CoreCharacter = filteredList[index] ?? filteredList[0] ?? CORE_CHARACTERS[0];
+  const current: MainCharacter = filteredList[index] ?? filteredList[0] ?? MAIN_CHARACTERS[0];
 
   const selectByIndex = useCallback(
     (nextIndex: number) => {
@@ -63,12 +62,12 @@ export function CharacterStage() {
     [filteredList, index],
   );
 
-  const handleSelectFaction = (nextFaction: 'all' | CharacterFaction) => {
-    setFaction(nextFaction);
+  const handleSelectGroup = (nextGroup: 'all' | CharacterGroup) => {
+    setGroup(nextGroup);
     const nextPool =
-      nextFaction === 'all'
-        ? CORE_CHARACTERS
-        : CORE_CHARACTERS.filter((c) => c.faction === nextFaction);
+      nextGroup === 'all'
+        ? MAIN_CHARACTERS
+        : MAIN_CHARACTERS.filter((c) => c.group === nextGroup);
     if (nextPool.length > 0 && !nextPool.some((c) => c.slug === activeSlug)) {
       setDirection(1);
       setActiveSlug(nextPool[0].slug);
@@ -113,16 +112,6 @@ export function CharacterStage() {
     }
   };
 
-  const handlePlayCharacterOst = () => {
-    window.dispatchEvent(
-      new CustomEvent('xmds:ost-open', {
-        detail: { albumId: current.ostAlbumId },
-      }),
-    );
-  };
-
-  const attrColor = ATTRIBUTE_COLOR_VAR[current.attribute];
-
   return (
     <section
       data-testid="character-stage"
@@ -130,32 +119,32 @@ export function CharacterStage() {
       onTouchEnd={handleTouchEnd}
       className="relative w-full overflow-hidden bg-canvas"
     >
-      {/* Top editorial subheader + official faction filter strip */}
+      {/* Top editorial subheader + official group tabs */}
       <div className="border-b border-border bg-surface/90">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="min-w-0">
-            <p className="font-serif text-xs tracking-[0.12em] text-foreground sm:text-sm">
-              同乘者檔案｜在都市夜色中相遇的那些人
+            <p className="font-serif text-sm font-medium tracking-[0.12em] text-foreground sm:text-base">
+              圍繞着消滅都市的人們
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="角色陣營分類"
+            aria-label="主要角色群組分類"
             className="flex flex-wrap items-center gap-1.5"
           >
-            {FACTION_TABS.map((tab) => {
-              const isSelected = faction === tab.id;
+            {CHARACTER_GROUP_TABS.map((tab) => {
+              const isSelected = group === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  data-testid={`faction-tab-${tab.id}`}
-                  onClick={() => handleSelectFaction(tab.id)}
+                  data-testid={`group-tab-${tab.id}`}
+                  onClick={() => handleSelectGroup(tab.id)}
                   className={cn(
-                    'cursor-pointer rounded-none border px-2.5 py-1 text-[11px] font-medium tracking-wider transition',
+                    'cursor-pointer rounded-none border px-2.5 py-1 text-xs font-medium tracking-wider transition',
                     isSelected
                       ? 'border-border-strong bg-primary text-primary-foreground'
                       : 'border-border bg-canvas text-muted-foreground hover:border-border-strong hover:text-foreground',
@@ -170,37 +159,31 @@ export function CharacterStage() {
       </div>
 
       {/* Main full-bleed theatrical stage */}
-      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-14">
+        {/* Diagonal architectural backdrop panel */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 hidden h-full w-[44%] bg-surface lg:block"
+          className="pointer-events-none absolute right-0 top-0 hidden h-full w-[46%] bg-surface lg:block"
           style={{ clipPath: 'polygon(14% 0, 100% 0, 100% 100%, 0 100%)' }}
         />
 
+        {/* Giant background typographic watermark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 top-6 select-none overflow-hidden whitespace-nowrap font-serif text-6xl font-bold tracking-[0.16em] text-watermark sm:text-8xl lg:text-[120px]"
+          className="pointer-events-none absolute inset-x-4 top-6 select-none overflow-hidden whitespace-nowrap font-serif text-6xl font-bold tracking-[0.16em] text-watermark sm:text-8xl lg:text-[124px]"
         >
           {current.nameEn}
         </div>
 
-        <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
-          {/* Portrait Stage Column */}
-          <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px]">
-            <div
-              aria-hidden="true"
-              className="absolute -left-2 top-6 z-20 px-1.5 py-3 text-white shadow-sm sm:-left-3"
-              style={{
-                background: 'linear-gradient(30deg, #D99EAE 1%, #AB8BC4 100%)',
-                writingMode: 'vertical-rl',
-              }}
-            >
-              <span className="font-mono text-[11px] font-bold tracking-[0.22em]">
-                NO.{current.order} · {current.nameJp}
-              </span>
-            </div>
-
-            <div className="relative overflow-hidden border border-border-strong bg-[#111317] p-2">
+        <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)] lg:gap-12">
+          {/* Official Cutout Portrait Column — clean, zero NO.01 overlay or slot debug bar */}
+          <div className="relative mx-auto flex w-full max-w-[360px] items-end justify-center sm:max-w-[400px] lg:max-w-[440px]">
+            <div className="relative flex h-[440px] w-full items-end justify-center overflow-hidden border border-border bg-gradient-to-b from-surface/70 via-canvas to-surface px-4 pt-6 sm:h-[520px]">
+              {/* Subtle horizontal architectural line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 bottom-6 h-px bg-border-strong/20"
+              />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={current.slug}
@@ -216,24 +199,20 @@ export function CharacterStage() {
                       : { opacity: 0, x: direction * -28 }
                   }
                   transition={{ duration: 0.25, ease: 'easeOut' }}
-                  className="w-full"
+                  className="flex h-full w-full items-end justify-center"
                 >
                   <GameAsset
                     id={current.fullAssetId}
+                    fit="contain"
                     loading="eager"
-                    className="aspect-[1024/1440] w-full object-cover"
+                    className="max-h-full w-auto"
                   />
                 </motion.div>
               </AnimatePresence>
-
-              <div className="mt-2 flex items-center justify-between border-t border-white/15 px-1 pt-1.5 font-mono text-[10px] tracking-widest text-[#B5BDC9]">
-                <span>{current.fullAssetId}</span>
-                <span>1024×1440 SLOT</span>
-              </div>
             </div>
           </div>
 
-          {/* Editorial Character Dossier Column */}
+          {/* Editorial Character Dossier Column — no attribute, no type, no OST button */}
           <div className="min-w-0">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -244,28 +223,17 @@ export function CharacterStage() {
                 transition={{ duration: 0.22, ease: 'easeOut' }}
                 className="space-y-6"
               >
-                <div className="space-y-2 border-b border-border-strong pb-4">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span className="border border-border-strong bg-ink-block px-2 py-0.5 text-ost-text">
-                      {current.factionLabel}
+                <div className="space-y-2.5 border-b border-border-strong pb-4">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                    <span className="border border-border-strong bg-ink-block px-2.5 py-0.5 text-ost-text">
+                      {current.groupLabel}
                     </span>
-                    <span className="border border-border-strong px-2 py-0.5 text-foreground">
-                      {current.arc}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 border border-border-strong px-2 py-0.5 text-foreground">
-                      <span
-                        aria-hidden="true"
-                        className="inline-block h-2 w-2 rotate-45"
-                        style={{ backgroundColor: attrColor }}
-                      />
-                      {current.attribute}屬性
-                    </span>
-                    <span className="border border-border px-2 py-0.5 text-muted-foreground">
-                      {current.type}
+                    <span className="border border-border px-2.5 py-0.5 text-muted-foreground">
+                      {current.chapterRef}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-1">
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5 pt-1">
                     <h1
                       data-testid="character-active-name"
                       className="font-serif text-3xl font-bold tracking-[0.08em] text-foreground sm:text-5xl"
@@ -275,10 +243,10 @@ export function CharacterStage() {
                     <span className="font-serif text-base tracking-[0.16em] text-muted-foreground sm:text-lg">
                       {current.nameJp}
                     </span>
-                    {current.cv !== '—' && (
+                    {current.cv && (
                       <span
                         data-testid="character-active-cv"
-                        className="border border-border bg-surface px-2 py-0.5 font-mono text-xs text-foreground"
+                        className="border border-border bg-surface px-2.5 py-0.5 font-mono text-xs text-foreground"
                       >
                         CV：{current.cv}
                       </span>
@@ -289,7 +257,7 @@ export function CharacterStage() {
                   </p>
                 </div>
 
-                {/* Classic Dialogue Strip (replaces CV audio files per compliance red line) */}
+                {/* Classic Dialogue Strip */}
                 <blockquote
                   data-testid="character-active-quote"
                   className="border-l-4 border-heritage bg-quote px-4 py-3.5 font-serif text-sm font-bold leading-relaxed text-quote-foreground sm:text-base"
@@ -297,29 +265,21 @@ export function CharacterStage() {
                   {current.quote}
                 </blockquote>
 
-                <p className="text-sm leading-[1.85] text-foreground/90 sm:text-base">
+                <p className="text-sm leading-[1.9] text-foreground/90 sm:text-base">
                   {current.profile}
                 </p>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
-                  <button
-                    type="button"
-                    onClick={handlePlayCharacterOst}
-                    data-testid="character-ost-trigger"
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-none border border-border-strong bg-ink-block px-4 py-2.5 text-xs font-medium tracking-wider text-ost-text transition hover:border-heritage hover:text-heritage"
-                  >
-                    <span aria-hidden="true" className="text-heritage">
-                      ♪
-                    </span>
-                    開啟常駐電臺 · {current.ostTrackHint}
-                  </button>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    鍵盤 ← / → 或手機左右滑動切換 · {index + 1} / {filteredList.length}
+                  </span>
 
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => selectByIndex(index - 1)}
                       data-testid="character-prev-btn"
-                      className="cursor-pointer rounded-none border border-border-strong bg-canvas px-3.5 py-2 font-mono text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground"
+                      className="cursor-pointer rounded-none border border-border-strong bg-canvas px-4 py-2 font-mono text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground"
                     >
                       ← 上一位
                     </button>
@@ -327,7 +287,7 @@ export function CharacterStage() {
                       type="button"
                       onClick={() => selectByIndex(index + 1)}
                       data-testid="character-next-btn"
-                      className="cursor-pointer rounded-none border border-border-strong bg-canvas px-3.5 py-2 font-mono text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground"
+                      className="cursor-pointer rounded-none border border-border-strong bg-canvas px-4 py-2 font-mono text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground"
                     >
                       下一位 →
                     </button>
@@ -339,19 +299,17 @@ export function CharacterStage() {
         </div>
       </div>
 
-      {/* Bottom Character 1:1 Avatar Carousel */}
+      {/* Bottom 21-Character Carousel */}
       <div className="border-t border-border-strong bg-surface py-5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
-            <span>
-              CAST CAROUSEL · {filteredList.length} CHARACTERS · 鍵盤 ← / → 或滑動切換
-            </span>
-            <span>UNIT_ICON 128×128</span>
+            <span>MAIN CHARACTERS · {filteredList.length} PROFILES</span>
+            <span>← / → KEYBOARD OR SWIPE</span>
           </div>
 
           <div
             role="tablist"
-            aria-label="主線核心角色切換列"
+            aria-label="主要角色切換列"
             className="flex gap-2.5 overflow-x-auto pb-2 [scrollbar-width:thin]"
           >
             {filteredList.map((char, i) => {
@@ -368,7 +326,7 @@ export function CharacterStage() {
                   data-testid={`character-thumb-${char.slug}`}
                   onClick={() => selectByIndex(i)}
                   className={cn(
-                    'group relative flex w-[84px] shrink-0 cursor-pointer flex-col border bg-canvas text-left transition',
+                    'group relative flex w-[88px] shrink-0 cursor-pointer flex-col border bg-canvas text-left transition',
                     isSelected
                       ? 'border-border-strong ring-1 ring-border-strong'
                       : 'border-border opacity-75 hover:border-border-strong hover:opacity-100',
@@ -384,22 +342,39 @@ export function CharacterStage() {
                     }
                   />
                   <div className="p-1.5">
-                    <GameAsset
-                      id={char.iconAssetId}
-                      loading="eager"
-                      className="aspect-square w-full"
-                    />
+                    <div className="aspect-square w-full overflow-hidden bg-surface">
+                      <GameAsset
+                        id={char.iconAssetId}
+                        fit="cover"
+                        loading="eager"
+                        className="h-full w-full"
+                      />
+                    </div>
                     <p className="mt-1.5 truncate font-serif text-xs font-bold text-foreground">
                       {char.nameZh}
                     </p>
                     <p className="truncate font-mono text-[10px] text-muted-foreground">
-                      {char.order} · {char.attribute}
+                      {char.nameJp}
                     </p>
                   </div>
                 </button>
               );
             })}
           </div>
+
+          {/* Subtle wiki-style source attribution footnote — clean, unobtrusive */}
+          <p className="mt-4 border-t border-border pt-3 text-[11px] leading-relaxed text-muted-foreground">
+            立繪與角色基礎資料出處參考：
+            <a
+              href="https://shoumetsu-0.wfs.games/character/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-border underline-offset-4 transition hover:text-foreground"
+            >
+              《消滅都市0.》官方網站（shoumetsu-0.wfs.games）
+            </a>
+            {' '}© WFS Developed by WRIGHT FLYER STUDIOS（僅作非營利社群紀念整理使用）。
+          </p>
         </div>
       </div>
     </section>
