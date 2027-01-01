@@ -19,17 +19,20 @@ SaaS / AI-slop templates.
 1. **Read `BRAND.md` and `src/styles/global.css` first** — treat them as the
    Single Source of Truth for copy, microcopy, Design Tokens, dual-world theme
    rules, and anti-slop guardrails.
-2. **Identify the Layout & World**:
+2. **Identify the Layout & World (`data-world="memorial" | "nocturnal"`)**:
    - **ShowcaseLayout** (`/`, `/characters`, `/story` chapter openers):
      Full-bleed editorial canvas (`w-full`, never trap hero/transitions in a
-     centered box container). Default world is Light Editorial Memorial
-     (`#FFFFFF` paper canvas, `#EAE8F2` gear watermark, diagonal slices with
-     `1px–2px` white hairlines, vertical dusk-rose→lavender ribbon
-     `#D99EAE → #AB8BC4`, `45deg` diamond rail indicators, `#171717` ink footer).
+     centered box container). Default world is `data-world="memorial"`
+     (`color-scheme: only light`, `#FFFFFF` paper canvas, `#EAE8F2` gear watermark,
+     diagonal slices with `1px–2px` white hairlines, vertical dusk-rose→lavender
+     ribbon `#D99EAE → #AB8BC4`, `45deg` diamond rail indicators, `#171717` ink footer).
    - **UtilityLayout** (`/units/*`, `/guide/*`, `/tools/*`) and `?env=tutu_ps`:
-     Dark Nocturnal world (`#111317` asphalt canvas, `#181B20` panels,
-     `#6CC4E0` rain-slick cyan accents, `#E5987B` thin horizon flare,
-     `#F28FA9` heritage/private-server diff badge, `#F5F6F8` inverted quote strips).
+     `data-world="nocturnal"` (`color-scheme: dark`, `#111317` asphalt canvas,
+     `#181B20` panels, `#6CC4E0` rain-slick cyan accents, `#E5987B` thin horizon
+     flare, `#F28FA9` heritage/private-server diff badge, `#F5F6F8` inverted quote strips).
+   - **Browser Force-Dark Protection**: Include `<meta name="darkreader-lock" />`
+     in Layout `<head>` and rely on `data-world` (`@custom-variant dark` maps to
+     `[data-world="nocturnal"]`) — never `data-theme="light" | "dark"`.
    - **Persistent OST Shell**: Always anchored at `#171717` (`--ost-shell-*`)
      with `#F28FA9` progress accent so `transition:persist` never flickers
      across world transitions.

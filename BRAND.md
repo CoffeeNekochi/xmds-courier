@@ -1,6 +1,6 @@
 # BRAND.md —《消滅都市｜深夜運輸屋》（`xmds-courier`）品牌與視覺語言規範
 
-> **最高檢索原則**：凡涉及 UI、版面設計、元件樣式與對外文案的新對話，皆須先讀取本檔。本檔為《消滅都市｜深夜運輸屋》的文案與**雙世界主題（白晝紀念館 Light Mode × 深夜私服／工具 Dark Mode）** Design Tokens 單一真實來源（SSOT）；所有變數同步落地於 `src/styles/global.css`。
+> **最高檢索原則**：凡涉及 UI、版面設計、元件樣式與對外文案的新對話，皆須先讀取本檔。本檔為《消滅都市｜深夜運輸屋》的文案與**雙世界主題（白晝畫冊紀念館 `memorial` × 深夜私服／工具 `nocturnal`）** Design Tokens 單一真實來源（SSOT）；所有變數同步落地於 `src/styles/global.css`。
 
 ---
 
@@ -40,12 +40,12 @@
 
 ## 2. 雙世界主題分工與官方視覺萃取依據
 
-本站依功能與世界觀語境採**雙主題映射**，於 `<html>` 透過 `data-theme="light" | "dark"` 無痛切換同一組 CSS 語意變數：
+本站依功能與世界觀語境採**雙世界主題映射**（**非**一般網站的日夜暗黑開關），於 `<html>` 透過 `data-world="memorial" | "nocturnal"` 無痛切換同一組 CSS 語意變數：
 
 | 主題世界 | 屬性標記 | 適用頁面與情境 | 官方視覺參考來源 |
 | :--- | :--- | :--- | :--- |
-| **白晝畫冊紀念館（Light Editorial）** | `data-theme="light"` | **首頁大廳（`/`）與回憶廊**（`/characters` 角色舞台、`/story/*` 劇情回憶廊、離線版回憶閱讀） | `project-shoumetsu.wrightflyer.net/updates/`（637 條官方 CSS）＋ `local_workspace/references/light-design/` 5 張截圖 |
-| **深夜運輸屋・私服與工具（Dark Nocturnal）** | `data-theme="dark"` | **兔兔私服專區／環境（`?env=tutu_ps`）與高密度查表工具**（`/units/*`、`/guide/*`、`/tools/*`） | 官方主站暗色電影版截圖（`local_workspace/references/` 3 張）＋ `/updates/` 深色玻璃與頁尾層 |
+| **白晝畫冊紀念館（Memorial）** | `data-world="memorial"` | **首頁大廳（`/`）與回憶廊**（`/characters` 角色舞台、`/story/*` 劇情回憶廊、離線版回憶閱讀） | `project-shoumetsu.wrightflyer.net/updates/`（637 條官方 CSS）＋ `local_workspace/references/light-design/` 5 張截圖 |
+| **深夜運輸屋・私服與工具（Nocturnal）** | `data-world="nocturnal"` | **兔兔私服專區／環境（`?env=tutu_ps`）與高密度查表工具**（`/units/*`、`/guide/*`、`/tools/*`） | 官方主站暗色電影版截圖（`local_workspace/references/` 3 張）＋ `/updates/` 深色玻璃與頁尾層 |
 
 ### 2.1 白晝畫冊紀念館（Light Mode）萃取特徵
 1. **純白畫冊紙面＋機械齒輪浮水印**：以純白 `#FFFFFF` 與大量留白為基底，右側背景襯入極低對比的淡紫灰機械齒輪圖騰（`#ECEAF2`），建立精品紀念冊與展間質感。
@@ -57,10 +57,11 @@
 2. **白底黑字「反白台詞條」**：純白 `0px` 矩形紙條襯托深黑明朝體字（直書或橫式堆疊），作為私服／暗色劇情焦點與經典台詞標記。
 3. **雨夜冷青 × 一道地平線餘暉**：雨後路面冷青（`#6CC4E0`）擔綱主互動與篩選強調；暖琥珀地平線光斑（`#E5987B`）僅作細光絲；原站音訊粉（`#F28FA9`）專用於 OST 電臺與兔兔私服差分上修徽章。
 
-### 2.3 雙主題零額外成本三原則（防呆與維護紀律）
-1. **共用同一套 WFS 建築骨架，只切 CSS 變數（`data-theme`）**：嚴禁為亮色與暗色各自撰寫兩份版型或重複元件。`0px` 直角、斜切玻璃、`1px` 細線、明朝體標題、`45°` 菱形導覽點與直書排版全數共用，僅於 `src/styles/global.css` 透過 `:root[data-theme="light"]` 與 `:root[data-theme="dark"]` 切換同一組語意變數。
-2. **底部常駐 OST 電臺永遠鎖死在炭黑 `#171717` 作為視覺錨點**：由於底部 OST 電臺掛載 Astro `transition:persist` 跨頁不斷音，固定採用不隨主題變動的 `--ost-shell-*` 變數（背景 `#171717`、進度條 `#F28FA9`），避免在白晝回憶廊與暗色私服間切換時產生整條重繪閃爍，同時與原站 `#171717` 頁尾完全協調。
-3. **視覺即 `?env=tutu_ps` 環境防呆警示**：當使用者將版本環境切換至**兔兔私服（`?env=tutu_ps`）**時，頁面自動套用 `data-theme="dark"` 暗色模式並點亮冷青與玫瑰粉差分徽章，讓玩家一眼直覺辨識目前檢視的是私服改動層，絕不與官方離線原版數值混淆。
+### 2.3 雙世界零額外成本與防誤改四原則（防呆與維護紀律）
+1. **共用同一套 WFS 建築骨架，只切 CSS 變數（`data-world`）**：嚴禁為白晝與深夜各自撰寫兩份版型或重複元件。`0px` 直角、斜切玻璃、`1px` 細線、明朝體標題、`45°` 菱形導覽點與直書排版全數共用，僅於 `src/styles/global.css` 透過 `:root[data-world="memorial"]` 與 `:root[data-world="nocturnal"]` 切換同一組語意變數，並以 `@custom-variant dark` 橋接 Tailwind v4 / `shadcn/ui`。
+2. **底部常駐 OST 電臺永遠鎖死在炭黑 `#171717` 作為視覺錨點**：由於底部 OST 電臺掛載 Astro `transition:persist` 跨頁不斷音，固定採用不隨世界變動的 `--ost-shell-*` 變數（背景 `#171717`、進度條 `#F28FA9`），避免在白晝回憶廊與深夜私服間切換時產生整條重繪閃爍，同時與原站 `#171717` 頁尾完全協調。
+3. **視覺即 `?env=tutu_ps` 環境防呆警示**：當使用者將版本環境切換至**兔兔私服（`?env=tutu_ps`）**時，頁面自動套用 `data-world="nocturnal"` 深夜模式並點亮冷青與玫瑰粉差分徽章，讓玩家一眼直覺辨識目前檢視的是私服改動層，絕不與官方離線原版數值混淆。
+4. **不提供手動日夜切換，並防範瀏覽器強制暗黑反轉**：全站嚴禁讀取 `prefers-color-scheme` 或新增太陽／月亮日夜切換鈕；`memorial` 世界宣告 `color-scheme: only light`（`nocturnal` 宣告 `color-scheme: dark`），且兩套 Layout `<head>` 皆掛載 `<meta name="darkreader-lock" />`，避免瀏覽器強制暗黑模式或外掛錯誤反白破壞視覺設計。
 
 ---
 
@@ -68,7 +69,7 @@
 
 > 兩套主題共用同一組 CSS 變數名稱，定義於 `src/styles/global.css` 並透過 Tailwind CSS v4 `@theme inline` 橋接，同時完整對應 `shadcn/ui` 語意變數。
 
-### 3.1 白晝畫冊紀念館（`data-theme="light"`，首頁與回憶廊）
+### 3.1 白晝畫冊紀念館（`data-world="memorial"`，首頁與回憶廊）
 | 語意名稱 | CSS 變數 | 色值 | 用途與萃取來源 |
 | :--- | :--- | :--- | :--- |
 | 純白畫冊紙面 | `--bg-canvas` / `--background` | `#FFFFFF` | 主背景（原站 `body` 實測值） |
@@ -88,7 +89,7 @@
 | 編輯規格黑線 | `--border-strong` / `--input` | `#1C1C1C` | 極簡 2 欄規格表底線、表單焦點線（原站 `.rpg-mix-border`） |
 | 斜切白細線 | `--border-hairline` | `rgba(255, 255, 255, 0.85)` | 斜切暗色劇照過場上的 `1px–2px` 銳利白線 |
 
-### 3.2 深夜運輸屋・私服與工具（`data-theme="dark"`，私服環境與工具版型）
+### 3.2 深夜運輸屋・私服與工具（`data-world="nocturnal"`，私服環境與工具版型）
 | 語意名稱 | CSS 變數 | 色值 | 用途與對比度 |
 | :--- | :--- | :--- | :--- |
 | 深夜柏油底層 | `--bg-canvas` / `--background` | `#111317` | 主底色（融合主站霧面炭黑與 `/updates/` `#11141C`） |

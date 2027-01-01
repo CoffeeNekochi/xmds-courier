@@ -1,9 +1,10 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-world="nocturnal"], [data-world="nocturnal"] *));
 
 /*
  * Design Tokens SSOT —《消滅都市｜深夜運輸屋》(xmds-courier)
- * 雙世界主題架構（白晝畫冊紀念館 Light Mode × 深夜私服／工具 Dark Mode）
- * 完整品牌規範、萃取依據與禁令請見根目錄 BRAND.md。
+ * 雙世界主題架構（白晝畫冊紀念館 data-world="memorial" × 深夜私服／工具 data-world="nocturnal"）
+ * 不提供手動日夜模式切換，嚴禁讀取 prefers-color-scheme；完整規範請見根目錄 BRAND.md。
  */
 
 /* 跨主題共用字體、銳角與狀態基礎 */
@@ -52,14 +53,14 @@
 }
 
 /*
- * Theme A｜白晝畫冊紀念館（Light Editorial）
+ * World A｜白晝畫冊紀念館（data-world="memorial"）
  * 適用：首頁大廳（/）與回憶廊（/characters、/story/*）
  * 來源：project-shoumetsu.wrightflyer.net/updates/ 實測 CSS + light-design 截圖
  */
 :root,
-:root[data-theme="light"],
-[data-theme="light"] {
-  color-scheme: light;
+:root[data-world="memorial"],
+[data-world="memorial"] {
+  color-scheme: only light;
 
   /* 背景與表面階層 */
   --bg-canvas: #ffffff;
@@ -115,12 +116,12 @@
 }
 
 /*
- * Theme B｜深夜運輸屋・私服與工具（Dark Nocturnal）
+ * World B｜深夜運輸屋・私服與工具（data-world="nocturnal"）
  * 適用：兔兔私服（?env=tutu_ps 自動切換防呆）與高密度查表工具（/units/*、/guide/*、/tools/*）
  * 來源：官方主站暗色電影版截圖 + /updates/ 深色玻璃與頁尾層
  */
-:root[data-theme="dark"],
-[data-theme="dark"] {
+:root[data-world="nocturnal"],
+[data-world="nocturnal"] {
   color-scheme: dark;
 
   /* 背景與表面階層 */
@@ -255,7 +256,7 @@
     color: var(--text-primary);
   }
 
-  [data-theme="dark"] ::selection {
+  [data-world="nocturnal"] ::selection {
     background-color: rgba(108, 196, 224, 0.28);
     color: var(--text-primary);
   }

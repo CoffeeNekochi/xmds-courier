@@ -26,7 +26,7 @@
   1. `ShowcaseLayout`（全螢幕官網展演版型）：用於首頁大廳、`/characters`、劇情章節過場；移除傳統側邊欄。
   2. `UtilityLayout`（高密度實用工具版型）：用於 `/units/*`、`/guide/*`、`/tools/*`。
 - **跨頁常駐殼層**：兩套版型皆載入 Astro `<ClientRouter />`，底部常駐槽掛載 `transition:persist`，確保 OST 電臺跨頁切換不斷線。
-- **UI 與版面開工必讀**：**凡涉及 UI 與版面開發的新對話，皆須先讀取 `BRAND.md`**，嚴格遵守雙世界主題 Design Tokens（`src/styles/global.css`：首頁與回憶廊採白晝畫冊 `data-theme="light"`，私服環境與深夜工具採暗色 `data-theme="dark"`）、反 AI 紫藍漸層禁令與半開放分工（`UtilityLayout` 按需使用綁定主題變數的 `shadcn/ui` 與 `src/lib/cn.ts`；`ShowcaseLayout` 禁止套用公版 `shadcn/ui` 卡片排版）。
+- **UI 與版面開工必讀**：**凡涉及 UI 與版面開發的新對話，皆須先讀取 `BRAND.md`**，嚴格遵守雙世界主題 Design Tokens（`src/styles/global.css`：首頁與回憶廊採白晝畫冊 `data-world="memorial"` 與 `color-scheme: only light`，私服環境與深夜工具採深夜模式 `data-world="nocturnal"`；不提供手動日夜切換且嚴禁讀取 `prefers-color-scheme`）、反 AI 紫藍漸層禁令與半開放分工（`UtilityLayout` 按需使用綁定主題變數的 `shadcn/ui` 與 `src/lib/cn.ts`；`ShowcaseLayout` 禁止套用公版 `shadcn/ui` 卡片排版）。
 - **品牌文案紀律**：主導覽列按鈕維持直白功能名稱（角色舞台、劇情整理、雙語圖鑑、新手教學），「深夜運輸屋」主題僅用於副標與氛圍文案（參照 `BRAND.md`）。
 - **查證最新語法**：涉及 Astro `<ClientRouter />`、Tailwind v4、`motion`、TanStack Table API 時，優先使用 **Context7 MCP** 查閱官方最新文件，避免寫入過時語法。
 
