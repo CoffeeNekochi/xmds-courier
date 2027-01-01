@@ -25,12 +25,26 @@
 
 ## M1｜數位紀念館 MVP 上線（佔位圖先行，下一階段對話開始）
 
-> **前置準備**：導入 `frontend-design` Skill；本地安裝 `playwright` 至 `devDependencies`。
+> **前置準備**：`frontend-design` Skill 已安裝於 `.agents/skills/frontend-design/SKILL.md`；M1 開工時於本地安裝 `playwright` 至 `devDependencies`。
 > **平行規劃**：軌道 A（資料搶救）與軌道 B（常駐殼層）可同步開工；軌道 C 各頁面於軌道 B 骨架就緒後可平行推進（C3 另依賴軌道 A）。
 
-- [ ] **M1-1 [軌道 A] 舊站劇情搶救**：建立 `scripts/scrape_wix_story.mjs`，以本地 Playwright 批次抓取舊 Wix `/story` 文字並轉為結構化 MDX。
-- [ ] **M1-2 [軌道 B] 全站常駐殼層（Global Shell）**：以 YouTube IFrame API 實作底部 OST 電臺迷你播放器（`transition:persist` 跨頁不斷音，副標依 `BRAND.md`）、全域導覽、LINE 群導流卡、無登入勘誤回報入口與非營利聲明頁尾（含 `原・消滅都市小粉絲`）。
-- [ ] **M1-3 [軌道 C1] 首頁大廳（`/`）**：都市夜景氛圍主視覺、五大入口分流、最新補完日誌與社群導流（`ShowcaseLayout`）。
+- [ ] **M1-1 [軌道 A] 舊站資料搶救（Wix → 結構化 MDX）**：建立 `scripts/scrape_wix_story.mjs`，以本地 Playwright 批次抓取舊 Wix 以下分頁並轉為結構化內容：
+  - 主線劇情：`https://xmdstaiwan.wixsite.com/xmdstaiwan/story`
+  - 新手教學：`https://xmdstaiwan.wixsite.com/xmdstaiwan/blank`
+  - 技能系統介紹：`https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-4`
+  - 神器聖物：`https://xmdstaiwan.wixsite.com/xmdstaiwan/af`
+  - 魂體攻略秘籍：`https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-2`
+  - 遊戲動畫化（含介紹與每集製作總監寫的信）：`https://xmdstaiwan.wixsite.com/xmdstaiwan/animation`
+- [ ] **M1-2 [軌道 B] 全站常駐殼層（Global Shell）**：
+  - **多來源合法 OST 電臺**（`#171717` 錨點 + `transition:persist` 跨頁不斷音，副標依 `BRAND.md`）：考量官方 YT 曲目多未公開，改採 `provider: 'spotify' | 'youtube' | 'external'` 彈性設定（優先嵌入 Spotify 官方專輯 Embed，並附各平台正版導聽連結；**嚴禁連結非授權 MP3 下載站**）：
+    - 消滅都市 OST 1（Spotify）：`https://open.spotify.com/album/1GIqIa6wwu2AnuEUpamRPA`
+    - 消滅都市 OST 2（Apple Music）：`https://music.apple.com/jp/album/%E6%B6%88%E6%BB%85%E9%83%BD%E5%B8%82-original-soundtrack-2/1385906059?l=en-US`
+    - TV 動畫 OST 2019（Spotify）：`https://open.spotify.com/album/55y4z6CgNz5FO9d8nJ9qij`
+    - AFTERLOST OST 2020（LINE MUSIC）：`https://music.line.me/webapp/album/mb0000000001c3d349`
+    - LAST ALBUM 2020（Bilibili）：`https://www.bilibili.com/video/BV1H3411N7zX/`
+  - **防機器人社群入口＋無登入勘誤表單**：**嚴禁**在公開頁面或 Git 放置 LINE 群組直接邀請連結（防廣告機器人）；M1 改設計無登入勘誤與入群申請表單或審批中轉流程。
+  - **全域導覽與非營利頁尾**（含 `原・消滅都市小粉絲` 與 `<meta name="darkreader-lock" />`）。
+- [ ] **M1-3 [軌道 C1] 首頁大廳（`/`）**：白晝畫冊紀念館（`data-world="memorial"`、`ShowcaseLayout` 滿版構圖）、五大入口分流、最新補完日誌與防機器人社群聯絡入口。
 - [ ] **M1-4 [軌道 C2] 主線核心角色舞台（`/characters`）**：15～20 位核心劇情角色檔案、等比例佔位剪影破框立繪、`Motion` `AnimatePresence` 切換動效、經典台詞卡、鍵盤 `←`/`→` 與手機左右滑動輪播、連動 OST 播放代表主題曲。
 - [ ] **M1-5 [軌道 C3] 互動式劇情整理（`/story/*`）**（依賴 M1-1, M1-2）：互動章節時間軸、仿遊戲視覺對話卡片、專有名詞 Hover Card、防雷進度濾鏡（Spoiler Guard）與章節 BGM 連動。
 - [ ] **M1-6 [軌道 C4] 新手與回鍋教學（`/guide/*`）**：日文離線版／兔兔私服雙路線分流、日文介面翻譯小抄、核心機制圖卡與 `localStorage` 開荒 Checklist。
