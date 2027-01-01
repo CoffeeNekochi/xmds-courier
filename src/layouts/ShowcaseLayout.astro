@@ -1,6 +1,8 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import { PersistentBarStub } from '@/components/shell/PersistentBarStub';
+import { OstRadioBar } from '@/components/shell/OstRadioBar';
+import SiteFooter from '@/components/shell/SiteFooter.astro';
+import SiteHeader from '@/components/shell/SiteHeader.astro';
 import { BRAND } from '@/lib/brand';
 import '@/styles/global.css';
 
@@ -10,41 +12,39 @@ interface Props {
 }
 
 const { title = BRAND.siteName, description = BRAND.description } = Astro.props;
+const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-world="memorial" data-default-world="memorial">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="darkreader-lock" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <ClientRouter />
+    <script is:inline>
+      (() => {
+        if (new URLSearchParams(location.search).get('env') === 'tutu_ps') {
+          document.documentElement.dataset.world = 'nocturnal';
+        }
+      })();
+    </script>
   </head>
-  <body class="min-h-screen bg-[#070b14] pb-20 text-slate-100 antialiased">
-    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-md">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <a href="/" class="truncate text-sm font-bold tracking-wider text-white sm:text-base">
-          {BRAND.siteName}
-        </a>
-        <nav aria-label="主導覽列" class="flex items-center gap-4 text-xs font-medium text-slate-300 sm:text-sm">
-          <a href="/" class="transition hover:text-sky-300">首頁展演</a>
-          <a href="/units" class="transition hover:text-sky-300">雙語圖鑑</a>
-        </nav>
-      </div>
-    </header>
+  <body class="min-h-screen bg-canvas text-foreground antialiased">
+    <SiteHeader currentPath={currentPath} />
 
-    <main data-layout="showcase" class="mx-auto w-full max-w-6xl px-4 py-8">
+    <!-- BRAND.md §5.2: ShowcaseLayout <main> must be edge-to-edge full-bleed (no max-w-6xl box wrapper) -->
+    <main data-layout="showcase" class="w-full">
       <slot />
     </main>
 
-    <footer class="mx-auto mt-12 max-w-6xl border-t border-white/10 px-4 py-6 text-xs text-slate-400">
-      <p class="font-medium text-slate-300">{BRAND.siteName}（{BRAND.legacySubtitle}）</p>
-      <p class="mt-1">{BRAND.disclaimer}</p>
-    </footer>
+    <SiteFooter />
 
-    <PersistentBarStub client:load transition:persist="xmds-ost-shell" />
+    <OstRadioBar client:load transition:persist="xmds-ost-shell" />
   </body>
 </html>

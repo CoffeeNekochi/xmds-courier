@@ -1,0 +1,81 @@
+---
+import { BRAND } from '@/lib/brand';
+import { COMMUNITY_CONFIG } from '@/lib/community';
+---
+
+<footer class="w-full border-t border-ost-border bg-ink-block pb-16 text-ost-text">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <p class="font-serif text-base font-bold tracking-[0.08em] text-ost-text">
+          {BRAND.siteName}
+        </p>
+        <span class="font-mono text-xs text-ost-accent">{BRAND.legacySubtitle}</span>
+      </div>
+      <p class="max-w-xl text-xs leading-relaxed text-ost-muted">
+        {BRAND.aboutQuote}
+      </p>
+      <p class="border-t border-ost-border pt-3 text-[11px] leading-relaxed text-ost-muted">
+        {BRAND.disclaimer}
+      </p>
+    </div>
+
+    <div class="space-y-4 border-t border-ost-border pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+      <p class="font-mono text-[11px] tracking-[0.18em] uppercase text-ost-muted">
+        COMMUNITY &amp; ERRATA
+      </p>
+
+      <div class="flex flex-wrap gap-2">
+        {
+          COMMUNITY_CONFIG.errataFormUrl ? (
+            <a
+              href={COMMUNITY_CONFIG.errataFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center border border-ost-border px-3 py-1.5 text-xs font-medium text-ost-text transition hover:border-ost-accent hover:text-ost-accent"
+            >
+              回報錯誤／補充資料 →
+            </a>
+          ) : (
+            <span class="inline-flex items-center border border-ost-border/70 px-3 py-1.5 font-mono text-xs text-ost-muted">
+              無登入勘誤表單（籌備中）
+            </span>
+          )
+        }
+
+        {
+          COMMUNITY_CONFIG.communityIntakeFormUrl ? (
+            <a
+              href={COMMUNITY_CONFIG.communityIntakeFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center border border-ost-accent/60 bg-ost-accent/10 px-3 py-1.5 text-xs font-medium text-ost-accent transition hover:bg-ost-accent hover:text-[#171717]"
+            >
+              玩家社群聯絡／入群申請 →
+            </a>
+          ) : (
+            <span class="inline-flex items-center border border-ost-border/70 px-3 py-1.5 font-mono text-xs text-ost-muted">
+              社群審核申請表單（籌備中）
+            </span>
+          )
+        }
+      </div>
+
+      <p class="text-[11px] leading-relaxed text-ost-muted">
+        {COMMUNITY_CONFIG.antiBotNotice}
+      </p>
+
+      <p class="font-mono text-[11px] text-ost-muted">
+        舊站存檔參考：
+        <a
+          href={COMMUNITY_CONFIG.legacyWixUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-ost-border underline-offset-4 transition hover:text-ost-accent"
+        >
+          消滅都市小粉絲（Wix）
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

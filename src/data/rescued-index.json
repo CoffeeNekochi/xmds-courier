@@ -1,0 +1,1724 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedBy": "scripts/scrape_wix_story.mjs",
+  "scrapedAt": "2027-01-01T11:40:49.514Z",
+  "pages": [
+    {
+      "slug": "story",
+      "title": "主線劇情整理",
+      "wixTitle": "剧情翻译 | Xmdstaiwan",
+      "category": "story",
+      "targetRoute": "/story",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/story",
+      "scrapedAt": "2027-01-01T11:40:02.642Z",
+      "blockCount": 44,
+      "charCount": 493,
+      "internalLinks": [
+        {
+          "text": "最新加入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/sidestory",
+          "internal": true
+        },
+        {
+          "text": "消滅發生",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan",
+          "internal": true
+        },
+        {
+          "text": "視頻鏈接",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/chapter4",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "惡德洛曄 提供",
+          "href": "https://www.youtube.com/channel/UC2E3djwbPFyDBvXNKmWKMWQ",
+          "internal": false
+        },
+        {
+          "text": "視頻鏈接",
+          "href": "https://www.youtube.com/watch?v=vMoup7QdOmk&list=PLpuIQ3quCbhSi5FD4v6t1ZPHqS3EhwWKr",
+          "internal": false
+        },
+        {
+          "text": "文本鏈接",
+          "href": "https://docs.google.com/document/d/1mJPcU-PA29acF82PD7AWRMNrgzJ7q5acBnf7kbO1Zkk/edit",
+          "internal": false
+        },
+        {
+          "text": "視頻鏈接",
+          "href": "https://www.bilibili.com/video/av13822735/",
+          "internal": false
+        },
+        {
+          "text": "文本鏈接",
+          "href": "https://docs.google.com/document/d/1CFldBxWSMI_BOHPj0qXa8OaPUUiihxkkgfmn2Se4fSI/edit",
+          "internal": false
+        },
+        {
+          "text": "視頻鏈接",
+          "href": "https://www.bilibili.com/video/av21178718/",
+          "internal": false
+        },
+        {
+          "text": "文本鏈接",
+          "href": "https://www.facebook.com/notes/%E6%B6%88%E6%BB%85%E9%83%BD%E5%B8%822-%E6%97%A5%E7%89%88/%E7%B5%A6%E7%9C%8B%E4%B8%8D%E6%87%82%E6%97%A5%E6%96%87%E7%9A%84%E5%8F%B0%E7%89%88%E7%8E%A9%E5%AE%B6%E7%9A%84%E4%B8%BB%E7%B7%9A%E7%BF%BB%E8%AD%AF%E5%93%A6/885674421616014/",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "guide-beginner",
+      "title": "新手教學",
+      "wixTitle": "新手专区 | Xmdstaiwan",
+      "category": "guide",
+      "targetRoute": "/guide/beginner",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blank",
+      "scrapedAt": "2027-01-01T11:40:03.047Z",
+      "blockCount": 40,
+      "charCount": 1344,
+      "internalLinks": [
+        {
+          "text": "基本介绍",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blank",
+          "internal": true
+        },
+        {
+          "text": "关于技能",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-4",
+          "internal": true
+        },
+        {
+          "text": "AF 神器",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/af",
+          "internal": true
+        },
+        {
+          "text": "魂体秘籍",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-2",
+          "internal": true
+        },
+        {
+          "text": "最新论坛",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum",
+          "internal": true
+        },
+        {
+          "text": "剧情翻译",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/story",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "銅飛雀羽",
+          "href": "https://home.gamer.com.tw/weiyilee17",
+          "internal": false
+        },
+        {
+          "text": "消滅都市介紹 與 前期詳盡攻略！",
+          "href": "https://forum.gamer.com.tw/C.php?bsn=26427&snA=373",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "guide-skills",
+      "title": "技能系統介紹",
+      "wixTitle": "关于技能 | Xmdstaiwan",
+      "category": "guide",
+      "targetRoute": "/guide/skills",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-4",
+      "scrapedAt": "2027-01-01T11:40:03.714Z",
+      "blockCount": 86,
+      "charCount": 2268,
+      "internalLinks": [
+        {
+          "text": "普通技能&状态总论",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-4",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "",
+          "href": "https://c83659c1-7e57-424f-9221-74b11ebeecc5.filesusr.com/ugd/8334fd_b2d2b68be6814f798dc671c9cc989637.docx?dn=%E6%8A%80%E8%83%BD%E5%88%97%E8%A1%A8.docx",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "guide-artifacts",
+      "title": "神器聖物",
+      "wixTitle": "AF Artifact | Xmdstaiwan",
+      "category": "guide",
+      "targetRoute": "/guide/artifacts",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/af",
+      "scrapedAt": "2027-01-01T11:40:11.666Z",
+      "blockCount": 50,
+      "charCount": 781,
+      "internalLinks": [],
+      "externalLinks": [
+        {
+          "text": "最後のSP アキラ",
+          "href": "https://gamerch.com/shoumetsu/entry/32555",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "guide-tamashii",
+      "title": "魂體攻略秘籍",
+      "wixTitle": "魂体攻略秘籍   | Xmdstaiwan",
+      "category": "guide",
+      "targetRoute": "/guide/tamashii",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-2",
+      "scrapedAt": "2027-01-01T11:40:09.256Z",
+      "blockCount": 2,
+      "charCount": 15,
+      "internalLinks": [],
+      "externalLinks": [
+        {
+          "text": "魂体攻略秘籍",
+          "href": "https://xmdstaiwan.wixsite.com/xmds2taiwan/blank-page-3",
+          "internal": false
+        },
+        {
+          "text": "一般實用角相關",
+          "href": "https://goo.gl/xuEtNm",
+          "internal": false
+        },
+        {
+          "text": "轉生降臨相關",
+          "href": "https://goo.gl/spUw6s",
+          "internal": false
+        },
+        {
+          "text": "協力相關",
+          "href": "https://goo.gl/NGUWbr",
+          "internal": false
+        },
+        {
+          "text": "變異相關",
+          "href": "https://goo.gl/ex7ebF",
+          "internal": false
+        },
+        {
+          "text": "其餘功能、組隊簡介、額外參考資料相關",
+          "href": "https://goo.gl/ttbDC1",
+          "internal": false
+        },
+        {
+          "text": "重型魂体",
+          "href": "https://docs.google.com/document/d/1Si_c7Mg6QWUL-BBBVp_hOLEkG-JNIPlGmOpex9r_Eys/edit?usp=sharing",
+          "internal": false
+        },
+        {
+          "text": "Raid角系列",
+          "href": "https://goo.gl/ih5vkK",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "story-animation",
+      "title": "遊戲動畫化專區（含製作總監的信）",
+      "wixTitle": "動畫 | Xmdstaiwan",
+      "category": "story",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/animation",
+      "scrapedAt": "2027-01-01T11:40:11.532Z",
+      "blockCount": 30,
+      "charCount": 404,
+      "internalLinks": [
+        {
+          "text": "更多內容",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv%E5%8A%A8%E7%94%BB",
+          "internal": true
+        },
+        {
+          "text": "【動畫の信 vol.12】",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "【動畫の信 vol.11】",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "【動畫の信 vol.10】",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-7",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-9",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+          "internal": true
+        },
+        {
+          "text": "查看",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-8",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "",
+          "href": "https://www.bilibili.com/bangumi/media/md24072002/?spm_id_from=666.25.b_6d656469615f6d6f64756c65.5",
+          "internal": false
+        },
+        {
+          "text": "動畫官網&動畫周邊",
+          "href": "https://shoumetsutoshi-anime.com/",
+          "internal": false
+        },
+        {
+          "text": "",
+          "href": "https://twitter.com/anime_shoumetsu",
+          "internal": false
+        },
+        {
+          "text": "",
+          "href": "https://anime1.me/category/2019%E5%B9%B4%E6%98%A5%E5%AD%A3/%E6%B6%88%E6%BB%85%E9%83%BD%E5%B8%82",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "story-sidestory",
+      "title": "Side Story 與降臨・轉生劇情索引",
+      "wixTitle": "SideStory | Xmdstaiwan",
+      "category": "story",
+      "targetRoute": "/story",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/sidestory",
+      "scrapedAt": "2027-01-01T11:40:18.453Z",
+      "blockCount": 58,
+      "charCount": 758,
+      "internalLinks": [
+        {
+          "text": "月の涙と怪盗団 月之淚與怪盜團",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/sidestory",
+          "internal": true
+        },
+        {
+          "text": "ピグマリオン Pygmalion",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/pygmalion",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/te-bie-ren-wu-yue-nolei-toguai-dao-tuan-yue-zhi-lei-yu-guai-dao-tuan",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-shi-waretatokiwoqiu-mete-xun-zhao-shi-qu-de-shi-jian",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/te-bie-ren-wu-zhou-waresifei-gong-chang-karanotuo-chu-cong-zu-zhou-de-fei-gong-chang-tao-tuo",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-rankuatupukuesuto-hp-xian-ding-tiao-zhan-ren-wu",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-di-xia-tie-karanotuo-chu-cong-di-xia-tie-tao-tuo",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-shou-renakatutayue-shu-wu-fa-zun-shou-de-yue-ding",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-pu-ranowaruzuendo-wo-men-de-world-s-end",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/te-bie-ren-wu-meng-noxiang-kouce-he-meng-xiang-de-bi-an",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/te-bie-ren-wu-yan-enakatutayan-xie-mei-you-shuo-chu-kou-de-hua",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-shun-kuri-nozhong-wariwo-kuai-su-ji-shi-de-mei-yi-ri",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-xiao-enaixiang-i-yong-bu-shi-qu-de-si-nian",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-bonds-in-the-dark",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-episodozero-episode-zero",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-anrosutoparedo-unlost-parade",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-xiang-iwokatadorufa-ming-jia-zhui-su-zi-ji-xiang-fa-de-fa-ming-jia",
+          "internal": true
+        },
+        {
+          "text": "進入",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/forum/sidestory-te-bie-ren-wu-ju-qing/sidestory-bi-fang-yorinodao-kishou-lai-zi-bi-fang-de-yin-dao-zhe",
+          "internal": true
+        }
+      ],
+      "externalLinks": []
+    },
+    {
+      "slug": "story-chapter4",
+      "title": "第 4 章劇情整理",
+      "wixTitle": "天上界 | Xmdstaiwan",
+      "category": "story",
+      "targetRoute": "/story",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/chapter4",
+      "scrapedAt": "2027-01-01T11:40:20.751Z",
+      "blockCount": 14,
+      "charCount": 175,
+      "internalLinks": [
+        {
+          "text": "第一話",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/chapter4",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "",
+          "href": "https://www.youtube.com/channel/UCEP4-CPoWvar7UkwbKglhug/featured",
+          "internal": false
+        },
+        {
+          "text": "",
+          "href": "https://www.youtube.com/channel/UCVKMRS9v8jXSXHnU4fag2rA",
+          "internal": false
+        },
+        {
+          "text": "",
+          "href": "./",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-01",
+      "title": "動畫の信 vol.1",
+      "wixTitle": "【動畫の信 vol.1】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+      "scrapedAt": "2027-01-01T11:40:19.015Z",
+      "blockCount": 97,
+      "charCount": 1203,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-02",
+      "title": "動畫の信 vol.2",
+      "wixTitle": "【動畫の信 vol.2】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+      "scrapedAt": "2027-01-01T11:40:25.400Z",
+      "blockCount": 75,
+      "charCount": 1010,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-03",
+      "title": "動畫の信 vol.3",
+      "wixTitle": "【動畫の信 vol.3】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+      "scrapedAt": "2027-01-01T11:40:27.420Z",
+      "blockCount": 62,
+      "charCount": 973,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-04",
+      "title": "動畫の信 vol.4",
+      "wixTitle": "【動畫の信 vol.4】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+      "scrapedAt": "2027-01-01T11:40:29.015Z",
+      "blockCount": 43,
+      "charCount": 998,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-05",
+      "title": "動畫の信 vol.5",
+      "wixTitle": "【動畫の信 vol.5】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+      "scrapedAt": "2027-01-01T11:40:33.397Z",
+      "blockCount": 46,
+      "charCount": 860,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-06",
+      "title": "動畫の信 vol.6",
+      "wixTitle": "【動畫の信 vol.6】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+      "scrapedAt": "2027-01-01T11:40:34.360Z",
+      "blockCount": 43,
+      "charCount": 1069,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第5話「情愛」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-07",
+      "title": "動畫の信 vol.7",
+      "wixTitle": "【動畫の信 vol.7】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-7",
+      "scrapedAt": "2027-01-01T11:40:36.973Z",
+      "blockCount": 44,
+      "charCount": 790,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第5話「情愛」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第6話「訣別」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-08",
+      "title": "動畫の信 vol.8",
+      "wixTitle": "【動畫の信 vol.8】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-8",
+      "scrapedAt": "2027-01-01T11:40:41.249Z",
+      "blockCount": 42,
+      "charCount": 814,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第5話「情愛」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第6話「訣別」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+          "internal": true
+        },
+        {
+          "text": "第7話「後悔」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-7",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-09",
+      "title": "動畫の信 vol.9",
+      "wixTitle": "【動畫の信 vol.9】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-9",
+      "scrapedAt": "2027-01-01T11:40:42.350Z",
+      "blockCount": 63,
+      "charCount": 982,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第5話「情愛」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第6話「訣別」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+          "internal": true
+        },
+        {
+          "text": "第7話「後悔」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-7",
+          "internal": true
+        },
+        {
+          "text": "第8話「選擇」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-8",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-10",
+      "title": "動畫の信 vol.10",
+      "wixTitle": "【動畫の信 vol.10】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+      "scrapedAt": "2027-01-01T11:40:45.290Z",
+      "blockCount": 48,
+      "charCount": 824,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第5話「情愛」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第6話「訣別」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+          "internal": true
+        },
+        {
+          "text": "第7話「後悔」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-7",
+          "internal": true
+        },
+        {
+          "text": "第8話「選擇」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-8",
+          "internal": true
+        },
+        {
+          "text": "第9話「命運」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-9",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-11",
+      "title": "動畫の信 vol.11",
+      "wixTitle": "【動畫の信 vol.11】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+      "scrapedAt": "2027-01-01T11:40:48.071Z",
+      "blockCount": 52,
+      "charCount": 718,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第5話「情愛」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第6話「訣別」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+          "internal": true
+        },
+        {
+          "text": "第7話「後悔」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-7",
+          "internal": true
+        },
+        {
+          "text": "第8話「選擇」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-8",
+          "internal": true
+        },
+        {
+          "text": "第9話「命運」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-9",
+          "internal": true
+        },
+        {
+          "text": "第10話「決定」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        },
+        {
+          "text": "",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "slug": "animation-vol-12",
+      "title": "動畫の信 vol.12",
+      "wixTitle": "【動畫の信 vol.12】",
+      "category": "animation-letter",
+      "targetRoute": "/story/animation",
+      "sourceUrl": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-12",
+      "scrapedAt": "2027-01-01T11:40:49.472Z",
+      "blockCount": 54,
+      "charCount": 977,
+      "internalLinks": [
+        {
+          "text": "All Posts",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog",
+          "internal": true
+        },
+        {
+          "text": "活動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___活動",
+          "internal": true
+        },
+        {
+          "text": "排位賽",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/__排位賽",
+          "internal": true
+        },
+        {
+          "text": "RAID",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_raid",
+          "internal": true
+        },
+        {
+          "text": "異動",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/___異動",
+          "internal": true
+        },
+        {
+          "text": "製作者の信",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/製作者の信",
+          "internal": true
+        },
+        {
+          "text": "TV动画",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/_tv动画",
+          "internal": true
+        },
+        {
+          "text": "降臨",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/降臨",
+          "internal": true
+        },
+        {
+          "text": "Afterlost",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/categories/afterlost",
+          "internal": true
+        },
+        {
+          "text": "第1話「消滅」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-1%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第2話「犧牲」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-2%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第3話「記憶」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-3%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第4話「疑惑」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-4%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第5話「情愛」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/blog/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91",
+          "internal": true
+        },
+        {
+          "text": "第6話「訣別」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/%E3%80%90%E5%8B%95%E7%95%AB%E3%81%AE%E4%BF%A1-vol-5%E3%80%91-1",
+          "internal": true
+        },
+        {
+          "text": "第7話「後悔」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-7",
+          "internal": true
+        },
+        {
+          "text": "第8話「選擇」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-8",
+          "internal": true
+        },
+        {
+          "text": "第9話「命運」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-9",
+          "internal": true
+        },
+        {
+          "text": "第10話「決定」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-10",
+          "internal": true
+        },
+        {
+          "text": "第11話「信賴」",
+          "href": "https://xmdstaiwan.wixsite.com/xmdstaiwan/post/animation-vol-11",
+          "internal": true
+        }
+      ],
+      "externalLinks": [
+        {
+          "text": "http://t.cn/EikYrFx",
+          "href": "http://t.cn/EikYrFx?fbclid=IwAR1n32NDGvQ6bdmr3JIBlWUgbEsWgm4mQI1Q2Yr3iKgUXRYrtGM3qKFcnUI",
+          "internal": false
+        }
+      ]
+    }
+  ]
+}

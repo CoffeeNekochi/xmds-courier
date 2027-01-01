@@ -26,16 +26,20 @@
 ## M1｜數位紀念館 MVP 上線（佔位圖先行，下一階段對話開始）
 
 > **前置準備**：`frontend-design` Skill 已安裝於 `.agents/skills/frontend-design/SKILL.md`；M1 開工時於本地安裝 `playwright` 至 `devDependencies`。
-> **平行規劃**：軌道 A（資料搶救）與軌道 B（常駐殼層）可同步開工；軌道 C 各頁面於軌道 B 骨架就緒後可平行推進（C3 另依賴軌道 A）。
+> **執行批次（已拍板）**：採 3 批小步交付並逐批實證驗收：
+> - **Wave 1**：`M1-1`（舊 Wix 6 頁爬蟲搶救）＋ `M1-2`（雙世界正式 Layout、`#171717` 展開式 Spotify 常駐 OST 電臺、防機器人聯絡設定檔）
+> - **Wave 2**：`M1-3`（白晝畫冊首頁大廳）＋ `M1-4`（`/characters` 主線核心角色舞台）
+> - **Wave 3**：`M1-5`（`/story/*` 互動劇情＋`/story/animation` 動畫與總監信）＋ `M1-6`（`/guide/*` 新手／技能／神器／魂體攻略與小抄）＋ `M1-7`（`verify-site` Skill）
+> - **導覽歸位規則**：維持 `BRAND.md` 4 鍵直白導覽列；攻略 4 頁全數收進 `/guide/*`（`nocturnal`），動畫化與製作總監的信收進 `/story/animation`（`memorial`）；日後可視需求補設 OST 導聽與正版購買資訊專頁。
 
-- [ ] **M1-1 [軌道 A] 舊站資料搶救（Wix → 結構化 MDX）**：建立 `scripts/scrape_wix_story.mjs`，以本地 Playwright 批次抓取舊 Wix 以下分頁並轉為結構化內容：
+- [x] **M1-1 [軌道 A] 舊站資料搶救（Wix → 結構化 MDX）**：建立 `scripts/scrape_wix_story.mjs`，以本地 Playwright 批次抓取舊 Wix 以下分頁並轉為結構化內容（實際搶救 20/20 頁，含 12 篇《動畫の信 vol.1～12》、`/sidestory` 與 `/chapter4`，輸出至 `src/content/rescued/` 與 `src/data/rescued-index.json`）：
   - 主線劇情：`https://xmdstaiwan.wixsite.com/xmdstaiwan/story`
   - 新手教學：`https://xmdstaiwan.wixsite.com/xmdstaiwan/blank`
   - 技能系統介紹：`https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-4`
   - 神器聖物：`https://xmdstaiwan.wixsite.com/xmdstaiwan/af`
   - 魂體攻略秘籍：`https://xmdstaiwan.wixsite.com/xmdstaiwan/blank-2`
   - 遊戲動畫化（含介紹與每集製作總監寫的信）：`https://xmdstaiwan.wixsite.com/xmdstaiwan/animation`
-- [ ] **M1-2 [軌道 B] 全站常駐殼層（Global Shell）**：
+- [x] **M1-2 [軌道 B] 全站常駐殼層（Global Shell）**：
   - **多來源合法 OST 電臺**（`#171717` 錨點 + `transition:persist` 跨頁不斷音，副標依 `BRAND.md`）：考量官方 YT 曲目多未公開，改採 `provider: 'spotify' | 'youtube' | 'external'` 彈性設定（優先嵌入 Spotify 官方專輯 Embed，並附各平台正版導聽連結；**嚴禁連結非授權 MP3 下載站**）：
     - 消滅都市 OST 1（Spotify）：`https://open.spotify.com/album/1GIqIa6wwu2AnuEUpamRPA`
     - 消滅都市 OST 2（Apple Music）：`https://music.apple.com/jp/album/%E6%B6%88%E6%BB%85%E9%83%BD%E5%B8%82-original-soundtrack-2/1385906059?l=en-US`
