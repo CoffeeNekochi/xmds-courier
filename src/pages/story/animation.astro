@@ -1,0 +1,48 @@
+---
+import GameAsset from '@/components/common/GameAsset.astro';
+import { AnimationLetters } from '@/components/story/AnimationLetters';
+import ShowcaseLayout from '@/layouts/ShowcaseLayout.astro';
+import { BRAND } from '@/lib/brand';
+import { loadAnimationLetters } from '@/lib/rescued';
+
+const letters = loadAnimationLetters();
+---
+
+<ShowcaseLayout
+  title={`TV 動畫與製作總監的信｜${BRAND.siteName}`}
+  description="完整保存 2019 年 TV 動畫《消滅都市》播出期間製作總監下田親筆撰寫的 12 篇《動畫の信》。"
+>
+  <section class="relative w-full overflow-hidden border-b border-border-strong bg-[#141414] text-white">
+    <GameAsset
+      id="story.animation_banner"
+      loading="eager"
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0"
+      style="background: var(--hero-scrim);"
+    />
+    <div class="relative z-10 mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <a
+        href="/story"
+        class="inline-flex items-center gap-2 font-mono text-xs text-white/80 transition hover:text-white"
+      >
+        ← 返回劇情整理時間軸
+      </a>
+      <p class="mt-4 font-mono text-[11px] tracking-[0.22em] uppercase text-[#F28FA9]">
+        TV ANIME 2019 // RESCUED ARCHIVE ({letters.length} LETTERS)
+      </p>
+      <h1 class="mt-2 font-serif text-3xl font-bold tracking-[0.06em] text-white sm:text-4xl">
+        TV 動畫《消滅都市》製作總監的信（vol.1～12）
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">
+        自舊站「{BRAND.legacySubtitle}」完整搶救保存。動畫播出期間，系列製作總監「下田」在每一話播畢後寫給玩家的長信，記錄了角色塑造、配樂與劇情改編背後的心路歷程。
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-[880px] px-4 py-12 sm:px-6">
+    <AnimationLetters client:load letters={letters} />
+  </section>
+</ShowcaseLayout>

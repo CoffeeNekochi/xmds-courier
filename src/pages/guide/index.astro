@@ -1,24 +1,49 @@
 ---
+import { GuideWorkspace } from '@/components/guide/GuideWorkspace';
 import UtilityLayout from '@/layouts/UtilityLayout.astro';
 import { BRAND } from '@/lib/brand';
+import { loadRescuedDoc } from '@/lib/rescued';
+
+const rescuedGuides = [
+  loadRescuedDoc('guide-beginner'),
+  loadRescuedDoc('guide-skills'),
+  loadRescuedDoc('guide-artifacts'),
+  loadRescuedDoc('guide-tamashii'),
+];
 ---
 
 <UtilityLayout
   title={`新手教學｜${BRAND.siteName}`}
   sectionSubtitle="入城乘車指南｜離線版介面小抄與進階攻略彙整"
-  sidebarTitle="攻略章節目錄（Wave 3）"
+  sidebarTitle="入城教學索引"
 >
-  <section class="space-y-4">
-    <div class="border-b border-border pb-4">
-      <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-primary">
-        GUIDE &amp; MECHANICS // WAVE 3 READY
+  <div slot="sidebar" class="space-y-3 text-xs">
+    <p class="leading-relaxed text-muted-foreground">
+      整合《消滅都市0.》離線版開荒清單、全日文介面按鈕翻譯小抄，以及自舊站搶救保存的 4 篇核心進階攻略。
+    </p>
+    <div class="border-t border-border pt-3">
+      <p class="font-mono text-[10px] tracking-widest uppercase text-primary">
+        RESCUED GUIDES ({rescuedGuides.length})
       </p>
-      <h1 class="mt-1 font-serif text-2xl font-bold tracking-wide text-foreground">
-        新手與回鍋教學（含舊站攻略整合）
+      <ul class="mt-2 space-y-1.5 text-foreground/90">
+        {rescuedGuides.map((g) => <li>・{g.title}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <section class="space-y-6">
+    <header class="border-b border-border pb-4">
+      <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-primary">
+        GUIDE &amp; MECHANICS // NOCTURNAL UTILITY
+      </p>
+      <h1 class="mt-1 font-serif text-2xl font-bold tracking-wide text-foreground sm:text-3xl">
+        新手與回鍋教學（含舊站 4 篇攻略館藏）
       </h1>
       <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Wave 3 將整合舊 Wix 搶救回來的「新手教學、技能系統、神器聖物、魂體攻略秘籍」，並補上消滅都市0. 日文介面翻譯小抄與 <code>localStorage</code> 開荒清單。
+        無論是剛下載日文離線版的新手，或多年後想重溫主線與高難度轉生關卡的老玩家，都能在此快速查閱日文按鈕對照、技能共存規則與開荒進度。
       </p>
-    </div>
+    </header>
+
+    <GuideWorkspace client:load rescuedGuides={rescuedGuides} />
   </section>
 </UtilityLayout>

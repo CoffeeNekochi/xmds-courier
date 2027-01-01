@@ -12,7 +12,7 @@
   </defs>
   <rect width="1600" height="900" fill="url(#bg-story_banner)" />
   <rect width="1600" height="900" fill="url(#grid-story_banner)" />
-  <rect x="36" y="36" width="1528" height="828" fill="none" stroke="#818cf8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="8" />
+  <rect x="36" y="36" width="1528" height="828" fill="none" stroke="#818cf8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="0" />
   <g opacity="0.2" fill="none" stroke="#818cf8" stroke-width="3">
         <line x1="0" y1="612" x2="1600" y2="612" />
         <polyline points="120,612 240,390 360,390 420,612 520,280 680,280 730,612 940,340 1120,340 1190,612 1320,440 1480,440 1540,612" />

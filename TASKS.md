@@ -50,9 +50,9 @@
   - **全域導覽與非營利頁尾**（含 `原・消滅都市小粉絲` 與 `<meta name="darkreader-lock" />`）。
 - [x] **M1-3 [軌道 C1] 首頁大廳（`/`）**：白晝畫冊紀念館（`data-world="memorial"`、`ShowcaseLayout` 滿版構圖）、右側機械齒輪浮水印、斜切暗色過場＋跨縫直書玫瑰薰衣草絲帶、右側 `45°` 菱形導覽點、五大入口分流（含 `/coop` 協力回歸）、最新補完日誌與防機器人社群聯絡入口。
 - [x] **M1-4 [軌道 C2] 主線核心角色舞台（`/characters`）**：16 位核心劇情角色檔案、等比例佔位剪影破框立繪、`Motion` `AnimatePresence` 切換動效、經典台詞反白條、鍵盤 `←`/`→` 與手機左右滑動輪播、一鍵連動常駐 OST 電臺。
-- [ ] **M1-5 [軌道 C3] 互動式劇情整理（`/story/*`）**（依賴 M1-1, M1-2）：互動章節時間軸、仿遊戲視覺對話卡片、專有名詞 Hover Card、防雷進度濾鏡（Spoiler Guard）與章節 BGM 連動。
-- [ ] **M1-6 [軌道 C4] 新手與回鍋教學（`/guide/*`）**：日文離線版／兔兔私服雙路線分流、日文介面翻譯小抄、核心機制圖卡與 `localStorage` 開荒 Checklist。
-- [ ] **M1-7 [匯流驗收] 建立 `verify-site` Skill 與實證測試**：以本地 Playwright 驗證 375px 手機版無橫向捲軸、跨頁 OST 不斷音、`verify_assets.mjs` 與 Zod 全綠。
+- [x] **M1-5 [軌道 C3] 互動式劇情整理（`/story/*`）**（依賴 M1-1, M1-2）：互動章節時間軸、仿遊戲視覺對話卡片、專有名詞速查卡、防雷進度濾鏡（Spoiler Guard、`localStorage`）、章節 BGM 連動，以及 `/story/animation` 完整呈現下田製作總監 12 篇《動畫の信》。
+- [x] **M1-6 [軌道 C4] 新手與回鍋教學（`/guide/*`）**：消滅都市0. 離線重溫與協力回歸雙路線分流、可搜尋日文介面翻譯小抄、4 大核心機制圖卡、`localStorage` 開荒 Checklist，以及完整整合舊站搶救的 4 篇核心攻略（新手／技能／神器／魂體）。
+- [x] **M1-7 [匯流驗收] 建立 `verify-site` Skill 與實證測試**：已建立 `.agents/skills/verify-site/SKILL.md` 並透過 `scripts/verify_site.mjs` 完成全 7 頁 375px 手機版零橫向捲軸、跨 4 頁 OST 不斷線、`verify_assets.mjs` 與 Zod 全綠實測。
 - [ ] **M1-8 [上線導流] Cloudflare Pages 正式發布**：設定 GitHub Secrets 觸發正式部署至 `xmds-courier`，於舊 Wix 站掛上頂部搬遷公告橫幅。
 
 ---

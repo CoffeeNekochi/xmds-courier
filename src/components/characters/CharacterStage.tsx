@@ -1,79 +1,102 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GameAsset } from '@/components/common/GameAsset';
 import {
   ATTRIBUTE_COLOR_VAR,
   CORE_CHARACTERS,
+  FACTION_TABS,
+  type CharacterFaction,
   type CoreCharacter,
 } from '@/data/characters';
 import { cn } from '@/lib/cn';
 
-function findInitialIndex(): number {
-  if (typeof window === 'undefined') return 0;
-  const slug = new URLSearchParams(window.location.search).get('char');
-  if (!slug) return 0;
-  const found = CORE_CHARACTERS.findIndex((c) => c.slug === slug);
-  return found >= 0 ? found : 0;
+function findInitialSlug(): string | null {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get('char');
 }
 
 export function CharacterStage() {
-  const [index, setIndex] = useState<number>(0);
+  const [faction, setFaction] = useState<'all' | CharacterFaction>('all');
+  const [activeSlug, setActiveSlug] = useState<string>(CORE_CHARACTERS[0].slug);
   const [direction, setDirection] = useState<number>(1);
   const reducedMotion = useReducedMotion();
   const touchStartX = useRef<number | null>(null);
-  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const thumbRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  // Sync initial ?char= query on mount
   useEffect(() => {
-    const initial = findInitialIndex();
-    if (initial !== 0) {
-      setIndex(initial);
+    const slug = findInitialSlug();
+    if (slug && CORE_CHARACTERS.some((c) => c.slug === slug)) {
+      setActiveSlug(slug);
     }
   }, []);
 
-  const current: CoreCharacter = CORE_CHARACTERS[index] ?? CORE_CHARACTERS[0];
+  const filteredList = useMemo(
+    () =>
+      faction === 'all'
+        ? CORE_CHARACTERS
+        : CORE_CHARACTERS.filter((c) => c.faction === faction),
+    [faction],
+  );
 
-  const selectIndex = useCallback(
+  const index = Math.max(
+    0,
+    filteredList.findIndex((c) => c.slug === activeSlug),
+  );
+  const current: CoreCharacter = filteredList[index] ?? filteredList[0] ?? CORE_CHARACTERS[0];
+
+  const selectByIndex = useCallback(
     (nextIndex: number) => {
-      const total = CORE_CHARACTERS.length;
+      const total = filteredList.length;
+      if (total === 0) return;
       const wrapped = ((nextIndex % total) + total) % total;
+      const nextChar = filteredList[wrapped];
+      if (!nextChar) return;
       setDirection(nextIndex >= index ? 1 : -1);
-      setIndex(wrapped);
+      setActiveSlug(nextChar.slug);
 
-      const targetSlug = CORE_CHARACTERS[wrapped]?.slug;
-      if (targetSlug && typeof window !== 'undefined') {
+      if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
-        url.searchParams.set('char', targetSlug);
+        url.searchParams.set('char', nextChar.slug);
         window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
       }
     },
-    [index],
+    [filteredList, index],
   );
 
-  // Scroll active avatar thumbnail into view smoothly
+  const handleSelectFaction = (nextFaction: 'all' | CharacterFaction) => {
+    setFaction(nextFaction);
+    const nextPool =
+      nextFaction === 'all'
+        ? CORE_CHARACTERS
+        : CORE_CHARACTERS.filter((c) => c.faction === nextFaction);
+    if (nextPool.length > 0 && !nextPool.some((c) => c.slug === activeSlug)) {
+      setDirection(1);
+      setActiveSlug(nextPool[0].slug);
+    }
+  };
+
   useEffect(() => {
-    const btn = thumbRefs.current[index];
+    const btn = thumbRefs.current[current.slug];
     if (btn) {
       btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
-  }, [index]);
+  }, [current.slug]);
 
-  // Keyboard ArrowLeft / ArrowRight navigation
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        selectIndex(index + 1);
+        selectByIndex(index + 1);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        selectIndex(index - 1);
+        selectByIndex(index - 1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [index, selectIndex]);
+  }, [index, selectByIndex]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -85,8 +108,8 @@ export function CharacterStage() {
     const delta = endX - touchStartX.current;
     touchStartX.current = null;
     if (Math.abs(delta) > 45) {
-      if (delta < 0) selectIndex(index + 1);
-      else selectIndex(index - 1);
+      if (delta < 0) selectByIndex(index + 1);
+      else selectByIndex(index - 1);
     }
   };
 
@@ -107,28 +130,53 @@ export function CharacterStage() {
       onTouchEnd={handleTouchEnd}
       className="relative w-full overflow-hidden bg-canvas"
     >
-      {/* Top editorial subheader strip */}
-      <div className="border-b border-border bg-surface/80">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-          <p className="font-serif text-xs tracking-[0.12em] text-foreground sm:text-sm">
-            同乘者檔案｜在都市夜色中相遇的那些人
-          </p>
-          <p className="font-mono text-[11px] tracking-wider text-muted-foreground">
-            鍵盤 ← / → 或左右滑動切換 · {current.order} / {String(CORE_CHARACTERS.length).padStart(2, '0')}
-          </p>
+      {/* Top editorial subheader + official faction filter strip */}
+      <div className="border-b border-border bg-surface/90">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+          <div className="min-w-0">
+            <p className="font-serif text-xs tracking-[0.12em] text-foreground sm:text-sm">
+              同乘者檔案｜在都市夜色中相遇的那些人
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="角色陣營分類"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {FACTION_TABS.map((tab) => {
+              const isSelected = faction === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  data-testid={`faction-tab-${tab.id}`}
+                  onClick={() => handleSelectFaction(tab.id)}
+                  className={cn(
+                    'cursor-pointer rounded-none border px-2.5 py-1 text-[11px] font-medium tracking-wider transition',
+                    isSelected
+                      ? 'border-border-strong bg-primary text-primary-foreground'
+                      : 'border-border bg-canvas text-muted-foreground hover:border-border-strong hover:text-foreground',
+                  )}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Main full-bleed theatrical stage */}
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
-        {/* Diagonal cinema backdrop accent */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-0 hidden h-full w-[44%] bg-surface lg:block"
           style={{ clipPath: 'polygon(14% 0, 100% 0, 100% 100%, 0 100%)' }}
         />
 
-        {/* Giant background typographic watermark */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-4 top-6 select-none overflow-hidden whitespace-nowrap font-serif text-6xl font-bold tracking-[0.16em] text-watermark sm:text-8xl lg:text-[120px]"
@@ -139,7 +187,6 @@ export function CharacterStage() {
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
           {/* Portrait Stage Column */}
           <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px]">
-            {/* Vertical WFS rose-lavender ribbon tagging character order */}
             <div
               aria-hidden="true"
               className="absolute -left-2 top-6 z-20 px-1.5 py-3 text-white shadow-sm sm:-left-3"
@@ -168,7 +215,7 @@ export function CharacterStage() {
                       ? { opacity: 0 }
                       : { opacity: 0, x: direction * -28 }
                   }
-                  transition={{ duration: 0.26, ease: 'easeOut' }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
                   className="w-full"
                 >
                   <GameAsset
@@ -200,6 +247,9 @@ export function CharacterStage() {
                 <div className="space-y-2 border-b border-border-strong pb-4">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
                     <span className="border border-border-strong bg-ink-block px-2 py-0.5 text-ost-text">
+                      {current.factionLabel}
+                    </span>
+                    <span className="border border-border-strong px-2 py-0.5 text-foreground">
                       {current.arc}
                     </span>
                     <span className="inline-flex items-center gap-1.5 border border-border-strong px-2 py-0.5 text-foreground">
@@ -225,6 +275,14 @@ export function CharacterStage() {
                     <span className="font-serif text-base tracking-[0.16em] text-muted-foreground sm:text-lg">
                       {current.nameJp}
                     </span>
+                    {current.cv !== '—' && (
+                      <span
+                        data-testid="character-active-cv"
+                        className="border border-border bg-surface px-2 py-0.5 font-mono text-xs text-foreground"
+                      >
+                        CV：{current.cv}
+                      </span>
+                    )}
                   </div>
                   <p className="font-mono text-xs tracking-[0.18em] uppercase text-muted-foreground">
                     {current.role} // {current.nameEn}
@@ -243,7 +301,6 @@ export function CharacterStage() {
                   {current.profile}
                 </p>
 
-                {/* Action Controls: OST Sync + Prev/Next */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
                   <button
                     type="button"
@@ -260,7 +317,7 @@ export function CharacterStage() {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => selectIndex(index - 1)}
+                      onClick={() => selectByIndex(index - 1)}
                       data-testid="character-prev-btn"
                       className="cursor-pointer rounded-none border border-border-strong bg-canvas px-3.5 py-2 font-mono text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground"
                     >
@@ -268,7 +325,7 @@ export function CharacterStage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => selectIndex(index + 1)}
+                      onClick={() => selectByIndex(index + 1)}
                       data-testid="character-next-btn"
                       className="cursor-pointer rounded-none border border-border-strong bg-canvas px-3.5 py-2 font-mono text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground"
                     >
@@ -282,11 +339,13 @@ export function CharacterStage() {
         </div>
       </div>
 
-      {/* Bottom 16-Character 1:1 Avatar Carousel */}
+      {/* Bottom Character 1:1 Avatar Carousel */}
       <div className="border-t border-border-strong bg-surface py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-3 flex items-center justify-between font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
-            <span>CAST CAROUSEL · {CORE_CHARACTERS.length} CORE CHARACTERS</span>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
+            <span>
+              CAST CAROUSEL · {filteredList.length} CHARACTERS · 鍵盤 ← / → 或滑動切換
+            </span>
             <span>UNIT_ICON 128×128</span>
           </div>
 
@@ -295,19 +354,19 @@ export function CharacterStage() {
             aria-label="主線核心角色切換列"
             className="flex gap-2.5 overflow-x-auto pb-2 [scrollbar-width:thin]"
           >
-            {CORE_CHARACTERS.map((char, i) => {
-              const isSelected = i === index;
+            {filteredList.map((char, i) => {
+              const isSelected = char.slug === current.slug;
               return (
                 <button
                   key={char.slug}
                   ref={(el) => {
-                    thumbRefs.current[i] = el;
+                    thumbRefs.current[char.slug] = el;
                   }}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
                   data-testid={`character-thumb-${char.slug}`}
-                  onClick={() => selectIndex(i)}
+                  onClick={() => selectByIndex(i)}
                   className={cn(
                     'group relative flex w-[84px] shrink-0 cursor-pointer flex-col border bg-canvas text-left transition',
                     isSelected

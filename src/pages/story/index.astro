@@ -1,18 +1,60 @@
 ---
+import GameAsset from '@/components/common/GameAsset.astro';
+import { StoryTimeline } from '@/components/story/StoryTimeline';
 import ShowcaseLayout from '@/layouts/ShowcaseLayout.astro';
 import { BRAND } from '@/lib/brand';
 ---
 
-<ShowcaseLayout title={`劇情整理｜${BRAND.siteName}`}>
-  <section class="mx-auto w-full max-w-[840px] px-4 py-14 sm:px-6">
-    <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
-      STORY ARCHIVE // WAVE 3 READY
-    </p>
-    <h1 class="mt-1 font-serif text-3xl font-bold tracking-wide text-foreground">
-      行車航線紀錄｜從失落的世界再次出發
-    </h1>
-    <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-      Wave 3 將把舊 Wix 搶救回來的 <code>/story</code> 主線劇情與 <code>/animation</code> 製作總監每集信件，升級為互動時間軸、仿遊戲對話卡片與防雷進度濾鏡。
-    </p>
+<ShowcaseLayout
+  title={`劇情整理｜${BRAND.siteName}`}
+  description="《消滅都市》互動式主線時間軸、防雷進度濾鏡、仿遊戲對話卡與 TV 動畫製作總監的信存檔。"
+>
+  <!-- Editorial Top Header -->
+  <section class="w-full border-b border-border-strong bg-surface">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
+        STORY ARCHIVE // MEMORIAL EDITION
+      </p>
+      <h1 class="mt-2 font-serif text-3xl font-bold tracking-[0.06em] text-foreground sm:text-4xl">
+        行車航線紀錄｜從失落的世界再次出發
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-[1.85] text-muted-foreground sm:text-base">
+        承接舊站「{BRAND.legacySubtitle}」翻譯組（葛長均、DN 等志工）整理的主線脈絡，結合防雷進度濾鏡與仿遊戲對話卡片，陪你依自己的節奏重溫《消滅都市》跨越平行世界的十年故事。
+      </p>
+
+      <!-- Special Archival Portal: TV Anime & 12 Director Shimoda Letters -->
+      <a
+        href="/story/animation"
+        data-testid="story-animation-portal"
+        class="group mt-8 grid grid-cols-1 items-center gap-4 border border-border-strong bg-ink-block p-4 text-ost-text transition hover:border-heritage sm:grid-cols-[200px_minmax(0,1fr)_auto] sm:p-5"
+      >
+        <div class="overflow-hidden border border-ost-border">
+          <GameAsset
+            id="story.animation_banner"
+            loading="eager"
+            class="aspect-video w-full object-cover"
+          />
+        </div>
+        <div class="min-w-0 space-y-1">
+          <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-ost-accent">
+            SPECIAL ARCHIVE · 12 LETTERS RESCUED
+          </p>
+          <h2 class="font-serif text-lg font-bold tracking-wide text-white sm:text-xl">
+            TV 動畫紀念專區｜下田製作總監親筆《動畫の信 vol.1～12》
+          </h2>
+          <p class="text-xs leading-relaxed text-ost-muted">
+            完整搶救自舊站 `/animation`，收錄 2019 年動畫播出期間製作總監「下田」每集寫給玩家的幕後感言與改編秘辛。
+          </p>
+        </div>
+        <span class="font-mono text-sm text-ost-accent transition group-hover:translate-x-1">
+          閱讀全部 12 篇 →
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Main Timeline Column -->
+  <section class="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
+    <StoryTimeline client:load />
   </section>
 </ShowcaseLayout>

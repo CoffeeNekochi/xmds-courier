@@ -12,7 +12,7 @@
   </defs>
   <rect width="256" height="256" fill="url(#bg-dialog_avatar)" />
   <rect width="256" height="256" fill="url(#grid-dialog_avatar)" />
-  <rect x="10" y="10" width="236" height="236" fill="none" stroke="#f472b6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="8" />
+  <rect x="10" y="10" width="236" height="236" fill="none" stroke="#f472b6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="0" />
   <g opacity="0.28" fill="none" stroke="#f472b6" stroke-width="3">
         <circle cx="128" cy="97" r="46" />
         <path d="M 51 225 C 67 154 189 154 205 225" />

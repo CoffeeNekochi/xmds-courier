@@ -14,7 +14,7 @@
         "x": 50,
         "y": 50
       },
-      "label": "首頁大廳／章節過場 16:9 主視覺"
+      "label": "首頁大廳 16:9 主視覺"
     },
     "story.diagonal_banner": {
       "id": "story.diagonal_banner",
@@ -29,6 +29,20 @@
         "y": 45
       },
       "label": "首頁斜切暗色過場劇照槽位"
+    },
+    "story.animation_banner": {
+      "id": "story.animation_banner",
+      "slot": "story_banner",
+      "status": "placeholder",
+      "src": "/placeholders/story_banner.svg",
+      "alt": "TV 動畫《消滅都市》紀念專區主視覺佔位圖",
+      "width": 1600,
+      "height": 900,
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "label": "動畫專區與製作總監的信主視覺槽位"
     },
     "char.takuya.full": {
       "id": "char.takuya.full",
@@ -86,6 +100,34 @@
       },
       "label": "小雪 底部輪播 1:1 頭像槽位"
     },
+    "char.soma.full": {
+      "id": "char.soma.full",
+      "slot": "showcase_full",
+      "status": "placeholder",
+      "src": "/placeholders/showcase_full.svg",
+      "alt": "蒼真（小雪的弟弟）直式去背立繪佔位圖",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 24
+      },
+      "label": "蒼真 角色舞台直式立繪槽位"
+    },
+    "char.soma.icon": {
+      "id": "char.soma.icon",
+      "slot": "unit_icon",
+      "status": "placeholder",
+      "src": "/placeholders/unit_icon.svg",
+      "alt": "蒼真（小雪的弟弟）底部輪播頭像佔位圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 35
+      },
+      "label": "蒼真 底部輪播 1:1 頭像槽位"
+    },
     "char.geek.full": {
       "id": "char.geek.full",
       "slot": "showcase_full",
@@ -119,7 +161,7 @@
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "調查員（幕後情資支援者）直式去背立繪佔位圖",
+      "alt": "調查員（情資與事件追蹤者）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
@@ -133,7 +175,7 @@
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "調查員（幕後情資支援者）底部輪播頭像佔位圖",
+      "alt": "調查員（情資與事件追蹤者）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
@@ -142,40 +184,12 @@
       },
       "label": "調查員 底部輪播 1:1 頭像槽位"
     },
-    "char.soma.full": {
-      "id": "char.soma.full",
-      "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "蒼真（小雪的弟弟）直式去背立繪佔位圖",
-      "width": 1024,
-      "height": 1440,
-      "focalPoint": {
-        "x": 50,
-        "y": 24
-      },
-      "label": "蒼真 角色舞台直式立繪槽位"
-    },
-    "char.soma.icon": {
-      "id": "char.soma.icon",
-      "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "蒼真（小雪的弟弟）底部輪播頭像佔位圖",
-      "width": 128,
-      "height": 128,
-      "focalPoint": {
-        "x": 50,
-        "y": 35
-      },
-      "label": "蒼真 底部輪播 1:1 頭像槽位"
-    },
     "char.taiyo.full": {
       "id": "char.taiyo.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "太陽（失去記憶的神秘少年）直式去背立繪佔位圖",
+      "alt": "太陽（失落世界的關鍵少年）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
@@ -189,7 +203,7 @@
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "太陽（失去記憶的神秘少年）底部輪播頭像佔位圖",
+      "alt": "太陽（失落世界的關鍵少年）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
@@ -198,117 +212,89 @@
       },
       "label": "太陽 底部輪播 1:1 頭像槽位"
     },
-    "char.akira.full": {
-      "id": "char.akira.full",
+    "char.kikyo.full": {
+      "id": "char.kikyo.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "明（守護夥伴的熱血青年）直式去背立繪佔位圖",
+      "alt": "桔梗（神祕組織關係人）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
         "y": 24
       },
-      "label": "明 角色舞台直式立繪槽位"
+      "label": "桔梗 角色舞台直式立繪槽位"
     },
-    "char.akira.icon": {
-      "id": "char.akira.icon",
+    "char.kikyo.icon": {
+      "id": "char.kikyo.icon",
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "明（守護夥伴的熱血青年）底部輪播頭像佔位圖",
+      "alt": "桔梗（神祕組織關係人）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
         "y": 35
       },
-      "label": "明 底部輪播 1:1 頭像槽位"
+      "label": "桔梗 底部輪播 1:1 頭像槽位"
     },
-    "char.keita.full": {
-      "id": "char.keita.full",
+    "char.suzuna.full": {
+      "id": "char.suzuna.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "啟太（溫柔可靠的舊識）直式去背立繪佔位圖",
+      "alt": "菘（特務與戰場支援者）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
         "y": 24
       },
-      "label": "啟太 角色舞台直式立繪槽位"
+      "label": "菘 角色舞台直式立繪槽位"
     },
-    "char.keita.icon": {
-      "id": "char.keita.icon",
+    "char.suzuna.icon": {
+      "id": "char.suzuna.icon",
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "啟太（溫柔可靠的舊識）底部輪播頭像佔位圖",
+      "alt": "菘（特務與戰場支援者）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
         "y": 35
       },
-      "label": "啟太 底部輪播 1:1 頭像槽位"
+      "label": "菘 底部輪播 1:1 頭像槽位"
     },
-    "char.yui.full": {
-      "id": "char.yui.full",
+    "char.chief.full": {
+      "id": "char.chief.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "由衣（追尋真相的少女）直式去背立繪佔位圖",
+      "alt": "主任（機關高層指揮者）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
         "y": 24
       },
-      "label": "由衣 角色舞台直式立繪槽位"
+      "label": "主任 角色舞台直式立繪槽位"
     },
-    "char.yui.icon": {
-      "id": "char.yui.icon",
+    "char.chief.icon": {
+      "id": "char.chief.icon",
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "由衣（追尋真相的少女）底部輪播頭像佔位圖",
+      "alt": "主任（機關高層指揮者）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
         "y": 35
       },
-      "label": "由衣 底部輪播 1:1 頭像槽位"
-    },
-    "char.suzune.full": {
-      "id": "char.suzune.full",
-      "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "鈴音（神祕機關的監視者）直式去背立繪佔位圖",
-      "width": 1024,
-      "height": 1440,
-      "focalPoint": {
-        "x": 50,
-        "y": 24
-      },
-      "label": "鈴音 角色舞台直式立繪槽位"
-    },
-    "char.suzune.icon": {
-      "id": "char.suzune.icon",
-      "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "鈴音（神祕機關的監視者）底部輪播頭像佔位圖",
-      "width": 128,
-      "height": 128,
-      "focalPoint": {
-        "x": 50,
-        "y": 35
-      },
-      "label": "鈴音 底部輪播 1:1 頭像槽位"
+      "label": "主任 底部輪播 1:1 頭像槽位"
     },
     "char.mystery_k.full": {
       "id": "char.mystery_k.full",
@@ -338,40 +324,12 @@
       },
       "label": "謎之男 底部輪播 1:1 頭像槽位"
     },
-    "char.guren.full": {
-      "id": "char.guren.full",
-      "slot": "showcase_full",
-      "status": "placeholder",
-      "src": "/placeholders/showcase_full.svg",
-      "alt": "紅蓮（失落世界的宿敵）直式去背立繪佔位圖",
-      "width": 1024,
-      "height": 1440,
-      "focalPoint": {
-        "x": 50,
-        "y": 24
-      },
-      "label": "紅蓮 角色舞台直式立繪槽位"
-    },
-    "char.guren.icon": {
-      "id": "char.guren.icon",
-      "slot": "unit_icon",
-      "status": "placeholder",
-      "src": "/placeholders/unit_icon.svg",
-      "alt": "紅蓮（失落世界的宿敵）底部輪播頭像佔位圖",
-      "width": 128,
-      "height": 128,
-      "focalPoint": {
-        "x": 50,
-        "y": 35
-      },
-      "label": "紅蓮 底部輪播 1:1 頭像槽位"
-    },
     "char.sora.full": {
       "id": "char.sora.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "小空（平行世界的少女）直式去背立繪佔位圖",
+      "alt": "小空（Afterlost 平行線少女）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
@@ -385,7 +343,7 @@
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "小空（平行世界的少女）底部輪播頭像佔位圖",
+      "alt": "小空（Afterlost 平行線少女）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
@@ -394,103 +352,229 @@
       },
       "label": "小空 底部輪播 1:1 頭像槽位"
     },
-    "char.honoka.full": {
-      "id": "char.honoka.full",
+    "char.akira.full": {
+      "id": "char.akira.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "穗乃香（懷抱執念的念靈使）直式去背立繪佔位圖",
+      "alt": "明（代表火屬性念靈）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
         "y": 24
       },
-      "label": "穗乃香 角色舞台直式立繪槽位"
+      "label": "明 角色舞台直式立繪槽位"
     },
-    "char.honoka.icon": {
-      "id": "char.honoka.icon",
+    "char.akira.icon": {
+      "id": "char.akira.icon",
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "穗乃香（懷抱執念的念靈使）底部輪播頭像佔位圖",
+      "alt": "明（代表火屬性念靈）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
         "y": 35
       },
-      "label": "穗乃香 底部輪播 1:1 頭像槽位"
+      "label": "明 底部輪播 1:1 頭像槽位"
     },
-    "char.shota.full": {
-      "id": "char.shota.full",
+    "char.yoshiaki.full": {
+      "id": "char.yoshiaki.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "翔太（奔馳於廢墟的少年）直式去背立繪佔位圖",
+      "alt": "義明（背負過往的念靈）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
         "y": 24
       },
-      "label": "翔太 角色舞台直式立繪槽位"
+      "label": "義明 角色舞台直式立繪槽位"
     },
-    "char.shota.icon": {
-      "id": "char.shota.icon",
+    "char.yoshiaki.icon": {
+      "id": "char.yoshiaki.icon",
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "翔太（奔馳於廢墟的少年）底部輪播頭像佔位圖",
+      "alt": "義明（背負過往的念靈）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
         "y": 35
       },
-      "label": "翔太 底部輪播 1:1 頭像槽位"
+      "label": "義明 底部輪播 1:1 頭像槽位"
     },
-    "char.alice.full": {
-      "id": "char.alice.full",
+    "char.mirai.full": {
+      "id": "char.mirai.full",
       "slot": "showcase_full",
       "status": "placeholder",
       "src": "/placeholders/showcase_full.svg",
-      "alt": "艾莉絲（境界之門的引路人）直式去背立繪佔位圖",
+      "alt": "未來（懷抱思念的念靈）直式去背立繪佔位圖",
       "width": 1024,
       "height": 1440,
       "focalPoint": {
         "x": 50,
         "y": 24
       },
-      "label": "艾莉絲 角色舞台直式立繪槽位"
+      "label": "未來 角色舞台直式立繪槽位"
     },
-    "char.alice.icon": {
-      "id": "char.alice.icon",
+    "char.mirai.icon": {
+      "id": "char.mirai.icon",
       "slot": "unit_icon",
       "status": "placeholder",
       "src": "/placeholders/unit_icon.svg",
-      "alt": "艾莉絲（境界之門的引路人）底部輪播頭像佔位圖",
+      "alt": "未來（懷抱思念的念靈）底部輪播頭像佔位圖",
       "width": 128,
       "height": 128,
       "focalPoint": {
         "x": 50,
         "y": 35
       },
-      "label": "艾莉絲 底部輪播 1:1 頭像槽位"
+      "label": "未來 底部輪播 1:1 頭像槽位"
     },
-    "char.yuki.avatar": {
-      "id": "char.yuki.avatar",
+    "char.tsubasa.full": {
+      "id": "char.tsubasa.full",
+      "slot": "showcase_full",
+      "status": "placeholder",
+      "src": "/placeholders/showcase_full.svg",
+      "alt": "翼（怪盜團團長）直式去背立繪佔位圖",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 24
+      },
+      "label": "翼 角色舞台直式立繪槽位"
+    },
+    "char.tsubasa.icon": {
+      "id": "char.tsubasa.icon",
+      "slot": "unit_icon",
+      "status": "placeholder",
+      "src": "/placeholders/unit_icon.svg",
+      "alt": "翼（怪盜團團長）底部輪播頭像佔位圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 35
+      },
+      "label": "翼 底部輪播 1:1 頭像槽位"
+    },
+    "char.rena.full": {
+      "id": "char.rena.full",
+      "slot": "showcase_full",
+      "status": "placeholder",
+      "src": "/placeholders/showcase_full.svg",
+      "alt": "蕾娜（SPR5 偶像陣營成員）直式去背立繪佔位圖",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 24
+      },
+      "label": "蕾娜 角色舞台直式立繪槽位"
+    },
+    "char.rena.icon": {
+      "id": "char.rena.icon",
+      "slot": "unit_icon",
+      "status": "placeholder",
+      "src": "/placeholders/unit_icon.svg",
+      "alt": "蕾娜（SPR5 偶像陣營成員）底部輪播頭像佔位圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 35
+      },
+      "label": "蕾娜 底部輪播 1:1 頭像槽位"
+    },
+    "char.takuya.avatar": {
+      "id": "char.takuya.avatar",
       "slot": "dialog_avatar",
       "status": "placeholder",
       "src": "/placeholders/dialog_avatar.svg",
-      "alt": "小雪（神祕少女）劇情對話頭像佔位圖",
+      "alt": "拓也 劇情對話頭像佔位圖",
       "width": 256,
       "height": 256,
       "focalPoint": {
         "x": 50,
         "y": 40
       },
-      "label": "劇情對話卡片頭像槽位"
+      "label": "拓也 劇情對話卡片頭像槽位"
+    },
+    "char.yuki.avatar": {
+      "id": "char.yuki.avatar",
+      "slot": "dialog_avatar",
+      "status": "placeholder",
+      "src": "/placeholders/dialog_avatar.svg",
+      "alt": "小雪 劇情對話頭像佔位圖",
+      "width": 256,
+      "height": 256,
+      "focalPoint": {
+        "x": 50,
+        "y": 40
+      },
+      "label": "小雪 劇情對話卡片頭像槽位"
+    },
+    "char.geek.avatar": {
+      "id": "char.geek.avatar",
+      "slot": "dialog_avatar",
+      "status": "placeholder",
+      "src": "/placeholders/dialog_avatar.svg",
+      "alt": "極客 劇情對話頭像佔位圖",
+      "width": 256,
+      "height": 256,
+      "focalPoint": {
+        "x": 50,
+        "y": 40
+      },
+      "label": "極客 劇情對話卡片頭像槽位"
+    },
+    "char.soma.avatar": {
+      "id": "char.soma.avatar",
+      "slot": "dialog_avatar",
+      "status": "placeholder",
+      "src": "/placeholders/dialog_avatar.svg",
+      "alt": "蒼真 劇情對話頭像佔位圖",
+      "width": 256,
+      "height": 256,
+      "focalPoint": {
+        "x": 50,
+        "y": 40
+      },
+      "label": "蒼真 劇情對話卡片頭像槽位"
+    },
+    "char.taiyo.avatar": {
+      "id": "char.taiyo.avatar",
+      "slot": "dialog_avatar",
+      "status": "placeholder",
+      "src": "/placeholders/dialog_avatar.svg",
+      "alt": "太陽 劇情對話頭像佔位圖",
+      "width": 256,
+      "height": 256,
+      "focalPoint": {
+        "x": 50,
+        "y": 40
+      },
+      "label": "太陽 劇情對話卡片頭像槽位"
+    },
+    "char.researcher.avatar": {
+      "id": "char.researcher.avatar",
+      "slot": "dialog_avatar",
+      "status": "placeholder",
+      "src": "/placeholders/dialog_avatar.svg",
+      "alt": "調查員 劇情對話頭像佔位圖",
+      "width": 256,
+      "height": 256,
+      "focalPoint": {
+        "x": 50,
+        "y": 40
+      },
+      "label": "調查員 劇情對話卡片頭像槽位"
     },
     "unit.sample_001.icon": {
       "id": "unit.sample_001.icon",

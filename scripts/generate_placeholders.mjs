@@ -60,7 +60,7 @@ function buildPlaceholderSvg(slot) {
   </defs>
   <rect width="${width}" height="${height}" fill="url(#bg-${slot})" />
   <rect width="${width}" height="${height}" fill="url(#grid-${slot})" />
-  <rect x="${pad}" y="${pad}" width="${width - pad * 2}" height="${height - pad * 2}" fill="none" stroke="${theme.primary}" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="8" />
+  <rect x="${pad}" y="${pad}" width="${width - pad * 2}" height="${height - pad * 2}" fill="none" stroke="${theme.primary}" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="0" />
   ${theme.glyph}
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
     <text x="${width / 2}" y="${height / 2 - subSize * 0.4}" fill="#e2e8f0" font-size="${titleSize}" font-weight="700" letter-spacing="1">${slot}</text>
@@ -74,20 +74,29 @@ function buildPlaceholderSvg(slot) {
 const CORE_CHARACTER_SLUGS = [
   { slug: 'takuya', name: '拓也', role: '專業運輸員' },
   { slug: 'yuki', name: '小雪', role: '唯一生還的少女' },
-  { slug: 'geek', name: '極客', role: '天才駭客' },
-  { slug: 'researcher', name: '調查員', role: '幕後情資支援者' },
   { slug: 'soma', name: '蒼真', role: '小雪的弟弟' },
-  { slug: 'taiyo', name: '太陽', role: '失去記憶的神秘少年' },
-  { slug: 'akira', name: '明', role: '守護夥伴的熱血青年' },
-  { slug: 'keita', name: '啟太', role: '溫柔可靠的舊識' },
-  { slug: 'yui', name: '由衣', role: '追尋真相的少女' },
-  { slug: 'suzune', name: '鈴音', role: '神祕機關的監視者' },
+  { slug: 'geek', name: '極客', role: '天才駭客' },
+  { slug: 'researcher', name: '調查員', role: '情資與事件追蹤者' },
+  { slug: 'taiyo', name: '太陽', role: '失落世界的關鍵少年' },
+  { slug: 'kikyo', name: '桔梗', role: '神祕組織關係人' },
+  { slug: 'suzuna', name: '菘', role: '特務與戰場支援者' },
+  { slug: 'chief', name: '主任', role: '機關高層指揮者' },
   { slug: 'mystery_k', name: '謎之男', role: '窺視消滅真相的幕後者' },
-  { slug: 'guren', name: '紅蓮', role: '失落世界的宿敵' },
-  { slug: 'sora', name: '小空', role: '平行世界的少女' },
-  { slug: 'honoka', name: '穗乃香', role: '懷抱執念的念靈使' },
-  { slug: 'shota', name: '翔太', role: '奔馳於廢墟的少年' },
-  { slug: 'alice', name: '艾莉絲', role: '境界之門的引路人' },
+  { slug: 'sora', name: '小空', role: 'Afterlost 平行線少女' },
+  { slug: 'akira', name: '明', role: '代表火屬性念靈' },
+  { slug: 'yoshiaki', name: '義明', role: '背負過往的念靈' },
+  { slug: 'mirai', name: '未來', role: '懷抱思念的念靈' },
+  { slug: 'tsubasa', name: '翼', role: '怪盜團團長' },
+  { slug: 'rena', name: '蕾娜', role: 'SPR5 偶像陣營成員' },
+];
+
+const DIALOG_AVATAR_SLUGS = [
+  { slug: 'takuya', name: '拓也' },
+  { slug: 'yuki', name: '小雪' },
+  { slug: 'geek', name: '極客' },
+  { slug: 'soma', name: '蒼真' },
+  { slug: 'taiyo', name: '太陽' },
+  { slug: 'researcher', name: '調查員' },
 ];
 
 const SEED_ASSETS = [
@@ -100,7 +109,7 @@ const SEED_ASSETS = [
     width: SLOT_SPECS.story_banner.width,
     height: SLOT_SPECS.story_banner.height,
     focalPoint: { x: 50, y: 50 },
-    label: '首頁大廳／章節過場 16:9 主視覺',
+    label: '首頁大廳 16:9 主視覺',
   },
   {
     id: 'story.diagonal_banner',
@@ -112,6 +121,17 @@ const SEED_ASSETS = [
     height: SLOT_SPECS.story_banner.height,
     focalPoint: { x: 50, y: 45 },
     label: '首頁斜切暗色過場劇照槽位',
+  },
+  {
+    id: 'story.animation_banner',
+    slot: 'story_banner',
+    status: 'placeholder',
+    src: '/placeholders/story_banner.svg',
+    alt: 'TV 動畫《消滅都市》紀念專區主視覺佔位圖',
+    width: SLOT_SPECS.story_banner.width,
+    height: SLOT_SPECS.story_banner.height,
+    focalPoint: { x: 50, y: 45 },
+    label: '動畫專區與製作總監的信主視覺槽位',
   },
   ...CORE_CHARACTER_SLUGS.flatMap((ch) => [
     {
@@ -137,17 +157,17 @@ const SEED_ASSETS = [
       label: `${ch.name} 底部輪播 1:1 頭像槽位`,
     },
   ]),
-  {
-    id: 'char.yuki.avatar',
+  ...DIALOG_AVATAR_SLUGS.map((ch) => ({
+    id: `char.${ch.slug}.avatar`,
     slot: 'dialog_avatar',
     status: 'placeholder',
     src: '/placeholders/dialog_avatar.svg',
-    alt: '小雪（神祕少女）劇情對話頭像佔位圖',
+    alt: `${ch.name} 劇情對話頭像佔位圖`,
     width: SLOT_SPECS.dialog_avatar.width,
     height: SLOT_SPECS.dialog_avatar.height,
     focalPoint: { x: 50, y: 40 },
-    label: '劇情對話卡片頭像槽位',
-  },
+    label: `${ch.name} 劇情對話卡片頭像槽位`,
+  })),
   {
     id: 'unit.sample_001.icon',
     slot: 'unit_icon',
