@@ -16,24 +16,24 @@ const coopActive = isActive(BRAND.coopNav.href);
 ---
 
 <header class="sticky top-0 z-40 w-full border-b border-border bg-canvas/94 backdrop-blur-md">
-  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
+  <div class="mx-auto flex min-h-[60px] max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-4 py-3 sm:px-6 md:min-h-[72px] md:py-3.5 lg:px-8 xl:min-h-[80px] xl:py-4">
     <a
       href="/"
-      class="group flex min-w-0 items-center gap-2.5 text-foreground transition hover:opacity-80"
+      class="group flex min-w-0 items-center gap-3 text-foreground transition hover:opacity-80"
     >
       <span
         aria-hidden="true"
-        class="inline-block h-2.5 w-2.5 shrink-0 rotate-45 border border-foreground bg-heritage/80 transition group-hover:scale-110"
+        class="inline-block h-2.5 w-2.5 shrink-0 rotate-45 border border-foreground bg-heritage/80 transition group-hover:scale-110 xl:h-3 xl:w-3"
       />
-      <span class="truncate font-serif text-sm font-bold tracking-[0.08em] sm:text-base">
+      <span class="truncate font-serif text-base font-bold tracking-[0.08em] sm:text-lg xl:text-xl">
         {BRAND.siteName}
       </span>
     </a>
 
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-x-5">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6 xl:gap-x-8">
       <nav
         aria-label="主導覽列"
-        class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium sm:gap-x-5 sm:text-sm"
+        class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium sm:gap-x-6 sm:text-sm md:text-[15px] xl:gap-x-8 xl:text-base"
       >
         {
           BRAND.nav.map((item) => {
@@ -43,7 +43,7 @@ const coopActive = isActive(BRAND.coopNav.href);
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'relative py-1 tracking-wide transition',
+                  'relative py-1.5 tracking-[0.06em] transition',
                   active
                     ? 'font-semibold text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-primary'
                     : 'text-muted-foreground hover:text-foreground',
@@ -61,16 +61,16 @@ const coopActive = isActive(BRAND.coopNav.href);
         aria-current={coopActive ? 'page' : undefined}
         data-testid="nav-coop-link"
         class:list={[
-          'inline-flex shrink-0 items-center gap-1.5 rounded-none border px-2.5 py-1 text-xs font-medium tracking-wider transition',
+          'inline-flex shrink-0 items-center gap-2 rounded-none border px-3 py-1.5 text-xs font-medium tracking-[0.08em] transition sm:text-sm xl:px-4 xl:py-2 xl:text-base',
           coopActive
-            ? 'border-heritage bg-heritage text-[#171717] font-semibold'
+            ? 'border-heritage bg-heritage font-semibold text-[#171717]'
             : 'border-border-strong/60 bg-surface text-foreground hover:border-heritage hover:bg-ink-block hover:text-ost-text',
         ]}
       >
         <span
           aria-hidden="true"
           class:list={[
-            'inline-block h-1.5 w-1.5 rotate-45',
+            'inline-block h-1.5 w-1.5 rotate-45 xl:h-2 xl:w-2',
             coopActive ? 'bg-[#171717]' : 'bg-heritage',
           ]}
         />

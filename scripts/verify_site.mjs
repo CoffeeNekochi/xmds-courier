@@ -36,27 +36,46 @@ async function main() {
 
     // 1. Homepage check
     await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
-    const homeCheck = await page.evaluate(() => ({
-      world: document.documentElement.dataset.world,
-      bg: getComputedStyle(document.body).backgroundColor,
-      colorSchemeMeta: document.querySelector('meta[name="color-scheme"]')?.getAttribute('content'),
-      hasDarkreaderLock: Boolean(document.querySelector('meta[name="darkreader-lock"]')),
-      navLinks: Array.from(document.querySelectorAll('header nav a')).map((a) =>
-        (a.textContent || '').trim(),
-      ),
-      coopLinkText: (
-        document.querySelector('[data-testid="nav-coop-link"]')?.textContent || ''
-      ).trim(),
-      hasDiamondRail: Boolean(document.querySelector('[data-testid="homepage-diamond-rail"]')),
-      brokenImgs: Array.from(document.querySelectorAll('img')).filter(
-        (img) => !img.complete || img.naturalWidth === 0,
-      ).length,
-      hasLegacyFooter: (document.querySelector('footer')?.textContent || '').includes(
-        '原・消滅都市小粉絲',
-      ),
-      hasPrivateServerWord: (document.body.innerText || '').includes('私服'),
-    }));
+    const homeCheck = await page.evaluate(() => {
+      const headerRect = document.querySelector('header')?.getBoundingClientRect();
+      const navLinkStyle = document.querySelector('header nav a')
+        ? getComputedStyle(document.querySelector('header nav a'))
+        : null;
+      const coopLinkStyle = document.querySelector('[data-testid="nav-coop-link"]')
+        ? getComputedStyle(document.querySelector('[data-testid="nav-coop-link"]'))
+        : null;
+      const brandStyle = document.querySelector('header a span:last-child')
+        ? getComputedStyle(document.querySelector('header a span:last-child'))
+        : null;
+      return {
+        world: document.documentElement.dataset.world,
+        bg: getComputedStyle(document.body).backgroundColor,
+        colorSchemeMeta: document.querySelector('meta[name="color-scheme"]')?.getAttribute('content'),
+        hasDarkreaderLock: Boolean(document.querySelector('meta[name="darkreader-lock"]')),
+        headerHeight: headerRect ? Math.round(headerRect.height) : 0,
+        brandFontSize: brandStyle?.fontSize ?? '',
+        navFontSize: navLinkStyle?.fontSize ?? '',
+        coopFontSize: coopLinkStyle?.fontSize ?? '',
+        navLinks: Array.from(document.querySelectorAll('header nav a')).map((a) =>
+          (a.textContent || '').trim(),
+        ),
+        coopLinkText: (
+          document.querySelector('[data-testid="nav-coop-link"]')?.textContent || ''
+        ).trim(),
+        hasDiamondRail: Boolean(document.querySelector('[data-testid="homepage-diamond-rail"]')),
+        brokenImgs: Array.from(document.querySelectorAll('img')).filter(
+          (img) => !img.complete || img.naturalWidth === 0,
+        ).length,
+        hasLegacyFooter: (document.querySelector('footer')?.textContent || '').includes(
+          '原・消滅都市小粉絲',
+        ),
+        hasPrivateServerWord: (document.body.innerText || '').includes('私服'),
+      };
+    });
     console.log('[verify:site] Home check:', JSON.stringify(homeCheck));
+    if (homeCheck.headerHeight < 76) errors.push(`Header height on desktop expected >=76px, got ${homeCheck.headerHeight}px`);
+    if (homeCheck.navFontSize !== '16px') errors.push(`Nav font-size on desktop/2K expected 16px, got ${homeCheck.navFontSize}`);
+    if (homeCheck.coopFontSize !== '16px') errors.push(`Coop nav font-size on desktop/2K expected 16px, got ${homeCheck.coopFontSize}`);
     if (homeCheck.world !== 'memorial') errors.push(`Home world expected memorial, got ${homeCheck.world}`);
     if (homeCheck.bg !== 'rgb(255, 255, 255)') errors.push(`Home bg expected white, got ${homeCheck.bg}`);
     if (homeCheck.colorSchemeMeta !== 'only light') errors.push('Home missing color-scheme only light');
