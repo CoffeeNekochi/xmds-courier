@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Dialog Avatar placeholder (256x256)">
+  <defs>
+    <linearGradient id="bg-dialog_avatar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1222" />
+      <stop offset="55%" stop-color="#111b33" />
+      <stop offset="100%" stop-color="#090f1d" />
+    </linearGradient>
+    <pattern id="grid-dialog_avatar" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#f472b6" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="256" height="256" fill="url(#bg-dialog_avatar)" />
+  <rect width="256" height="256" fill="url(#grid-dialog_avatar)" />
+  <rect x="10" y="10" width="236" height="236" fill="none" stroke="#f472b6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="8" />
+  <g opacity="0.28" fill="none" stroke="#f472b6" stroke-width="3">
+        <circle cx="128" cy="97" r="46" />
+        <path d="M 51 225 C 67 154 189 154 205 225" />
+      </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="128" y="123.6" fill="#e2e8f0" font-size="20" font-weight="700" letter-spacing="1">dialog_avatar</text>
+    <text x="128" y="140.65" fill="#f472b6" font-size="11">256×256 (1:1)</text>
+    <text x="128" y="156.05" fill="#94a3b8" font-size="9">XMDS-COURIER PLACEHOLDER</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+# === 合規與雙環境強制隔離（嚴禁解除） ===
+local_workspace/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# === APK / 原始解包 / 音訊防誤傳紅線 ===
+*.apk
+*.apks
+*.xapk
+*.obb
+*.unity3d
+*.assetbundle
+*.acb
+*.awb
+*.mp3
+*.ogg
+*.wav
+*.m4a
+
+# === Node / Astro 建置產物 ===
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# === 環境變數與本機機密 ===
+.env
+.env.*
+!.env.example
+
+# === 測試與 Playwright 產物（M1 啟用） ===
+playwright-report/
+test-results/
+blob-report/
+
+# === OS / 編輯器雜檔 ===
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json

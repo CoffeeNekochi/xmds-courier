@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Unit Icon placeholder (128x128)">
+  <defs>
+    <linearGradient id="bg-unit_icon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1222" />
+      <stop offset="55%" stop-color="#111b33" />
+      <stop offset="100%" stop-color="#090f1d" />
+    </linearGradient>
+    <pattern id="grid-unit_icon" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#34d399" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="128" height="128" fill="url(#bg-unit_icon)" />
+  <rect width="128" height="128" fill="url(#grid-unit_icon)" />
+  <rect x="8" y="8" width="112" height="112" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="8" />
+  <g opacity="0.32" fill="none" stroke="#34d399" stroke-width="2.5">
+        <polygon points="64,22 106,64 64,106 22,64" />
+      </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="64" y="60" fill="#e2e8f0" font-size="12" font-weight="700" letter-spacing="1">unit_icon</text>
+    <text x="64" y="75.5" fill="#34d399" font-size="10">128×128 (1:1)</text>
+    <text x="64" y="89.5" fill="#94a3b8" font-size="9">XMDS-COURIER PLACEHOLDER</text>
+  </g>
+</svg>

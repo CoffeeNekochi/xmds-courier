@@ -1,0 +1,39 @@
+---
+import { getAsset, getObjectPosition, type AssetId } from '@/lib/assets';
+
+interface Props {
+  id: AssetId;
+  alt?: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  id,
+  alt,
+  class: className = '',
+  loading = 'lazy',
+  decoding = 'async',
+  fetchpriority = 'auto',
+} = Astro.props;
+
+const asset = getAsset(id);
+const objectPosition = getObjectPosition(asset);
+---
+
+<img
+  src={asset.src}
+  alt={alt ?? asset.alt}
+  width={asset.width}
+  height={asset.height}
+  loading={loading}
+  decoding={decoding}
+  fetchpriority={fetchpriority}
+  data-asset-id={asset.id}
+  data-asset-slot={asset.slot}
+  data-asset-status={asset.status}
+  style={`object-position: ${objectPosition};`}
+  class:list={['block max-w-full h-auto object-cover', className]}
+/>

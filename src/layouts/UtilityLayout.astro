@@ -1,0 +1,66 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { PersistentBarStub } from '@/components/shell/PersistentBarStub';
+import { BRAND } from '@/lib/brand';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  sectionSubtitle?: string;
+}
+
+const {
+  title = `雙語圖鑑｜${BRAND.siteName}`,
+  description = BRAND.description,
+  sectionSubtitle = '念靈即時譯本｜日文離線版 × 繁中技能對照',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen bg-[#070b14] pb-20 text-slate-100 antialiased">
+    <header class="sticky top-0 z-40 border-b border-emerald-400/20 bg-slate-950/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <div class="min-w-0">
+          <a href="/" class="block truncate text-sm font-bold text-white">
+            {BRAND.siteName}
+          </a>
+          <p class="truncate text-xs text-emerald-300/80">{sectionSubtitle}</p>
+        </div>
+        <nav aria-label="工具導覽列" class="flex items-center gap-4 text-xs font-medium text-slate-300 sm:text-sm">
+          <a href="/" class="transition hover:text-sky-300">首頁展演</a>
+          <a href="/units" class="transition hover:text-emerald-300">雙語圖鑑</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside class="rounded-lg border border-white/10 bg-slate-900/60 p-4 text-xs text-slate-300">
+        <p class="font-semibold text-emerald-300">UtilityLayout 篩選側欄槽位</p>
+        <p class="mt-2 leading-relaxed text-slate-400">
+          M0 骨架保留區；M2 將在此掛載屬性、星數、系別與技能徽章檢索控制項。
+        </p>
+      </aside>
+
+      <main data-layout="utility" class="min-w-0">
+        <slot />
+      </main>
+    </div>
+
+    <footer class="mx-auto mt-10 max-w-7xl border-t border-white/10 px-4 py-6 text-xs text-slate-400">
+      <p class="font-medium text-slate-300">{BRAND.siteName}（{BRAND.legacySubtitle}）</p>
+      <p class="mt-1">{BRAND.disclaimer}</p>
+    </footer>
+
+    <PersistentBarStub client:load transition:persist="xmds-ost-shell" />
+  </body>
+</html>

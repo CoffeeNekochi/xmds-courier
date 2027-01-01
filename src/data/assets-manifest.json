@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedBy": "scripts/generate_placeholders.mjs",
+  "assets": {
+    "hero.midnight_city": {
+      "id": "hero.midnight_city",
+      "slot": "story_banner",
+      "status": "placeholder",
+      "src": "/placeholders/story_banner.svg",
+      "alt": "消滅都市｜深夜運輸屋 主視覺佔位圖",
+      "width": 1600,
+      "height": 900,
+      "focalPoint": {
+        "x": 50,
+        "y": 50
+      },
+      "label": "首頁大廳／章節過場 16:9 主視覺"
+    },
+    "char.takuya.full": {
+      "id": "char.takuya.full",
+      "slot": "showcase_full",
+      "status": "placeholder",
+      "src": "/placeholders/showcase_full.svg",
+      "alt": "拓也（專業運輸員）直式去背立繪佔位圖",
+      "width": 1024,
+      "height": 1440,
+      "focalPoint": {
+        "x": 50,
+        "y": 25
+      },
+      "label": "角色舞台直式立繪槽位"
+    },
+    "char.yuki.avatar": {
+      "id": "char.yuki.avatar",
+      "slot": "dialog_avatar",
+      "status": "placeholder",
+      "src": "/placeholders/dialog_avatar.svg",
+      "alt": "小雪（神祕少女）劇情對話頭像佔位圖",
+      "width": 256,
+      "height": 256,
+      "focalPoint": {
+        "x": 50,
+        "y": 40
+      },
+      "label": "劇情對話卡片頭像槽位"
+    },
+    "unit.sample_001.icon": {
+      "id": "unit.sample_001.icon",
+      "slot": "unit_icon",
+      "status": "placeholder",
+      "src": "/placeholders/unit_icon.svg",
+      "alt": "念靈圖鑑範例縮圖佔位圖",
+      "width": 128,
+      "height": 128,
+      "focalPoint": {
+        "x": 50,
+        "y": 50
+      },
+      "label": "圖鑑網格／輪播頭像槽位"
+    }
+  }
+}

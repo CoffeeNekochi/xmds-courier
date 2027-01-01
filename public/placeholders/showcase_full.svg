@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1440" viewBox="0 0 1024 1440" role="img" aria-label="Showcase Full Portrait placeholder (1024x1440)">
+  <defs>
+    <linearGradient id="bg-showcase_full" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1222" />
+      <stop offset="55%" stop-color="#111b33" />
+      <stop offset="100%" stop-color="#090f1d" />
+    </linearGradient>
+    <pattern id="grid-showcase_full" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1024" height="1440" fill="url(#bg-showcase_full)" />
+  <rect width="1024" height="1440" fill="url(#grid-showcase_full)" />
+  <rect x="41" y="41" width="942" height="1358" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6" rx="8" />
+  <g opacity="0.22" fill="none" stroke="#38bdf8" stroke-width="4">
+        <circle cx="512" cy="403" r="143" />
+        <path d="M 246 1238 C 287 720 737 720 778 1238" />
+      </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="512" y="701.6" fill="#e2e8f0" font-size="82" font-weight="700" letter-spacing="1">showcase_full</text>
+    <text x="512" y="772.9" fill="#38bdf8" font-size="46">1024×1440 (32:45)</text>
+    <text x="512" y="837.3" fill="#94a3b8" font-size="39">XMDS-COURIER PLACEHOLDER</text>
+  </g>
+</svg>

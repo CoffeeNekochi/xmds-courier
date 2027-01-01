@@ -1,0 +1,55 @@
+# TASKS.md —《消滅都市｜深夜運輸屋》（`xmds-courier`）進度看板
+
+> 作業規範請見 `AGENTS.md`；品牌文案請見 `BRAND.md`；產品規格請見 `SPEC.md`。
+
+## M0｜專案底座與 Agent 規範確立（首次 Commit 邊界）
+
+- [x] **M0-1 安全隔離先行**：建立 `.gitignore` 隔離 `local_workspace/`、`.venv/` 與原始遊戲資產，並定案 `BRAND.md`。
+- [x] **M0-2 規範與專案初始化**：建立 `AGENTS.md`、`TASKS.md`、`.nvmrc`（Node `24`）、`package.json`（`xmds-courier`）、`tsconfig.json`、`astro.config.mjs`，本地安裝 Astro + React + Tailwind v4 + Motion + Zod。
+- [x] **M0-3 圖資契約與自動化防線**（依賴 M0-2）：
+  - 建立 `src/schemas/asset-manifest.ts`（Zod SSOT）與 `src/data/glossary.json`（v1.0.0）。
+  - 建立 `scripts/generate_placeholders.mjs`，產生四種標準尺寸 SVG 佔位圖與 `src/data/assets-manifest.json`。
+  - 建立 `scripts/verify_assets.mjs`，檢核 manifest 型別、實體佔位檔存在與尺寸一致，並掃描禁止直接寫死圖片路徑。
+- [x] **M0-4 雙版型與 `<GameAsset />` 骨架**（依賴 M0-3）：
+  - 建立 `GameAsset.astro` 與 `GameAsset.tsx`。
+  - 建立 `ShowcaseLayout.astro`、`UtilityLayout.astro` 與 `PersistentBarStub.tsx`（`<ClientRouter />` + `transition:persist`）。
+  - 建立空白驗收頁 `/`（Showcase）與 `/units`（Utility），覆蓋四種佔位槽位與最小 `Motion` React Island。
+- [x] **M0-5 CI/CD 流水線**（可與 M0-4 平行）：建立 `.github/workflows/deploy.yml`（PR 跑 `npm run verify`，push `main` 自動部署純靜態 `dist/` 至 Cloudflare Pages `xmds-courier`）。
+- [x] **M0-6 M0 實證驗收**（依賴 M0-4, M0-5）：
+  - 錯例測試：驗證 `verify_assets.mjs` 確實會攔截錯誤尺寸與寫死圖片路徑（驗證後還原）。
+  - 執行 `npm run verify`（`verify:assets` + `astro check` + `astro build`）零錯誤通過。
+  - 驗證建置靜態產物 `dist/` 包含 `<ClientRouter />`、`data-astro-transition-persist="xmds-ost-shell"` 與四種標準佔位槽位（註：本機 Chrome 未開啟遠端偵錯，375px 互動視窗實測可由站長於本機 `npm run preview` 打開確認，或於 M1 本地 Playwright 納入自動化檢核）。
+- [x] **M0-7 首次版控提交**：確認 `git status` 乾淨且絕不含 `local_workspace/` 檔案，完成第一次 `git commit`。
+
+---
+
+## M1｜數位紀念館 MVP 上線（佔位圖先行，下一階段對話開始）
+
+> **前置準備**：導入 `frontend-design` Skill；本地安裝 `playwright` 至 `devDependencies`。
+> **平行規劃**：軌道 A（資料搶救）與軌道 B（常駐殼層）可同步開工；軌道 C 各頁面於軌道 B 骨架就緒後可平行推進（C3 另依賴軌道 A）。
+
+- [ ] **M1-1 [軌道 A] 舊站劇情搶救**：建立 `scripts/scrape_wix_story.mjs`，以本地 Playwright 批次抓取舊 Wix `/story` 文字並轉為結構化 MDX。
+- [ ] **M1-2 [軌道 B] 全站常駐殼層（Global Shell）**：以 YouTube IFrame API 實作底部 OST 電臺迷你播放器（`transition:persist` 跨頁不斷音，副標依 `BRAND.md`）、全域導覽、LINE 群導流卡、無登入勘誤回報入口與非營利聲明頁尾（含 `原・消滅都市小粉絲`）。
+- [ ] **M1-3 [軌道 C1] 首頁大廳（`/`）**：都市夜景氛圍主視覺、五大入口分流、最新補完日誌與社群導流（`ShowcaseLayout`）。
+- [ ] **M1-4 [軌道 C2] 主線核心角色舞台（`/characters`）**：15～20 位核心劇情角色檔案、等比例佔位剪影破框立繪、`Motion` `AnimatePresence` 切換動效、經典台詞卡、鍵盤 `←`/`→` 與手機左右滑動輪播、連動 OST 播放代表主題曲。
+- [ ] **M1-5 [軌道 C3] 互動式劇情整理（`/story/*`）**（依賴 M1-1, M1-2）：互動章節時間軸、仿遊戲視覺對話卡片、專有名詞 Hover Card、防雷進度濾鏡（Spoiler Guard）與章節 BGM 連動。
+- [ ] **M1-6 [軌道 C4] 新手與回鍋教學（`/guide/*`）**：日文離線版／兔兔私服雙路線分流、日文介面翻譯小抄、核心機制圖卡與 `localStorage` 開荒 Checklist。
+- [ ] **M1-7 [匯流驗收] 建立 `verify-site` Skill 與實證測試**：以本地 Playwright 驗證 375px 手機版無橫向捲軸、跨頁 OST 不斷音、`verify_assets.mjs` 與 Zod 全綠。
+- [ ] **M1-8 [上線導流] Cloudflare Pages 正式發布**：設定 GitHub Secrets 觸發正式部署至 `xmds-courier`，於舊 Wix 站掛上頂部搬遷公告橫幅。
+
+---
+
+## M2｜離線版 APK 解析、R2 無縫換圖與雙語圖鑑（預留）
+
+- [ ] 開通 Cloudflare R2（免費 10 GB + 不可變快取標頭 + WAF Referer 防盜鏈）並以 `uv` 建立專案獨立 Python `.venv`。
+- [ ] 撰寫確定性 Python ETL（以 `.venv\Scripts\python.exe` 執行）提取高解析去背立繪與 ~1,000 張念靈圖資轉 WebP 上傳 R2，更新 `assets-manifest.json` 狀態為 `ready`（零修改 UI 無縫換圖）。
+- [ ] 解析離線版日文數值寫入 `data/base/`（Zod 校驗），補齊 `glossary.json` 並建立 `xmds-jp-translator` Skill 產出繁中翻譯與技能標籤。
+- [ ] 實作 `/units/*` 視覺反查網格（MiniSearch + TanStack Table + `@tanstack/react-virtual`）、三語系切換與 Pagefind 全文檢索。
+
+---
+
+## M3｜兔兔私服 Overlay 與深度計算工具（預留）
+
+- [ ] 建立 `data/overlays/tutu-ps/` 差分覆寫層與 `resolveDataset` 合併引擎（含 Zod 回歸測試），於圖鑑與詳情頁高亮私服差異。
+- [ ] 實作隊伍模擬器與傷害／倍率計算機（純函式核心 + Vitest 實機誤差為 0 測試 + `lz-string` 版本化 URL 分享 + 手機版底部常駐結果列）。
+- [ ] 視社群回饋擴充人物關係互動節點圖。
