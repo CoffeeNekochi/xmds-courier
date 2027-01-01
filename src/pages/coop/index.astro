@@ -1,0 +1,113 @@
+---
+import UtilityLayout from '@/layouts/UtilityLayout.astro';
+import { BRAND } from '@/lib/brand';
+import { COMMUNITY_CONFIG } from '@/lib/community';
+---
+
+<UtilityLayout
+  title={`協力回歸｜${BRAND.siteName}`}
+  sectionSubtitle={BRAND.coopNav.subtitle}
+  sidebarTitle="協力回歸導覽"
+>
+  <div slot="sidebar" class="space-y-3">
+    <ul class="space-y-2 border-l border-border pl-3 text-xs">
+      <li>
+        <a href="#overview" class="text-foreground transition hover:text-primary">
+          01 · 專區定位與閱讀須知
+        </a>
+      </li>
+      <li>
+        <a href="#roadmap" class="text-muted-foreground transition hover:text-primary">
+          02 · 多人連線與平衡差異架構
+        </a>
+      </li>
+      <li>
+        <a href="#community" class="text-muted-foreground transition hover:text-primary">
+          03 · 防機器人社群聯絡窗口
+        </a>
+      </li>
+    </ul>
+    <div class="border-t border-border pt-3 font-mono text-[11px] text-heritage">
+      NOCTURNAL VIEW · 獨立深夜視角，與官方離線回憶廊區隔
+    </div>
+  </div>
+
+  <article class="space-y-8">
+    <header id="overview" class="border-b border-border pb-6">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase">
+        <span class="border border-heritage/60 bg-heritage/10 px-2 py-0.5 text-heritage">
+          CO-OP COMMUNITY HUB
+        </span>
+        <span class="text-muted-foreground">NOCTURNAL WORLD</span>
+      </div>
+      <h1 class="mt-3 font-serif text-2xl font-bold tracking-wide text-foreground sm:text-3xl">
+        協力回歸｜社群多人連線與資訊整理
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        在《消滅都市0.》離線版之外，社群玩家仍持續嘗試讓昔日的多人協力體驗得以延續。本專區以獨立的深夜視覺呈現，協助玩家理解多人協力機制、社群討論動態，並於未來階段提供與離線基準版的數值差異對照。
+      </p>
+    </header>
+
+    <section id="roadmap" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="border border-border bg-surface p-5">
+        <p class="font-mono text-[11px] tracking-widest uppercase text-primary">
+          01 · BASELINE VS CO-OP OVERLAY
+        </p>
+        <h2 class="mt-2 font-serif text-lg font-bold text-foreground">
+          數值基準與差分層嚴格分離
+        </h2>
+        <p class="mt-2 text-xs leading-relaxed text-muted-foreground">
+          本站將官方日文離線版（消滅都市0.）鎖定為不可變基準資料層；社群多人環境的協力副本標記與技能平衡調整，皆透過獨立差分層（Overlay）呈現，絕不混雜污染原版紀錄。
+        </p>
+      </div>
+
+      <div class="border border-border bg-surface p-5">
+        <p class="font-mono text-[11px] tracking-widest uppercase text-flare">
+          02 · NON-OFFICIAL NOTICE
+        </p>
+        <h2 class="mt-2 font-serif text-lg font-bold text-foreground">
+          非官方中立資訊原則
+        </h2>
+        <p class="mt-2 text-xs leading-relaxed text-muted-foreground">
+          本站為純靜態玩家資料整理站，不託管任何遊戲伺服器、不提供安裝檔或原始遊戲資產下載，僅做公開機制翻譯、攻略保存與玩家交流導引。
+        </p>
+      </div>
+    </section>
+
+    <section id="community" class="border border-border-strong/50 bg-surface p-6">
+      <p class="font-mono text-[11px] tracking-[0.18em] uppercase text-heritage">
+        03 · ANTI-BOT COMMUNITY INTAKE
+      </p>
+      <h2 class="mt-2 font-serif text-xl font-bold text-foreground">
+        多人協力討論與社群聯絡方式
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+        {COMMUNITY_CONFIG.antiBotNotice}
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        {
+          COMMUNITY_CONFIG.communityIntakeFormUrl ? (
+            <a
+              href={COMMUNITY_CONFIG.communityIntakeFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center border border-heritage bg-heritage px-4 py-2 text-xs font-semibold text-[#171717] transition hover:opacity-90"
+            >
+              前往社群審核申請表單 →
+            </a>
+          ) : (
+            <span class="inline-flex items-center border border-border-strong/60 px-4 py-2 font-mono text-xs text-muted-foreground">
+              無登入審核申請表單籌備中（上線前補入）
+            </span>
+          )
+        }
+        <a
+          href="/guide"
+          class="inline-flex items-center border border-border px-4 py-2 text-xs font-medium text-foreground transition hover:border-primary hover:text-primary"
+        >
+          先看新手教學與離線版攻略 →
+        </a>
+      </div>
+    </section>
+  </article>
+</UtilityLayout>

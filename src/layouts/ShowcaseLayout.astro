@@ -29,7 +29,8 @@ const currentPath = Astro.url.pathname;
     <ClientRouter />
     <script is:inline>
       (() => {
-        if (new URLSearchParams(location.search).get('env') === 'tutu_ps') {
+        const env = new URLSearchParams(location.search).get('env');
+        if (env === 'coop' || env === 'tutu_ps') {
           document.documentElement.dataset.world = 'nocturnal';
         }
       })();

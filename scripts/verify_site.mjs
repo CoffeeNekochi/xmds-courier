@@ -7,6 +7,7 @@ const ROUTES = [
   { path: '/story', expectedWorld: 'memorial', expectedLayout: 'showcase' },
   { path: '/units', expectedWorld: 'nocturnal', expectedLayout: 'utility' },
   { path: '/guide', expectedWorld: 'nocturnal', expectedLayout: 'utility' },
+  { path: '/coop', expectedWorld: 'nocturnal', expectedLayout: 'utility' },
 ];
 
 async function main() {
@@ -14,7 +15,7 @@ async function main() {
   const errors = [];
 
   try {
-    // 1. Desktop checks: world themes, meta tags, ?env=tutu_ps, OST drawer & cross-page DOM persistence
+    // 1. Desktop checks: Memorial Homepage, Nav + 協力回歸 (/coop), Character Stage interactions, OST DOM persistence
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
 
@@ -45,20 +46,28 @@ async function main() {
       const navLinks = Array.from(document.querySelectorAll('header nav a')).map((a) =>
         (a.textContent || '').trim(),
       );
+      const coopLinkText = (
+        document.querySelector('[data-testid="nav-coop-link"]')?.textContent || ''
+      ).trim();
+      const hasDiamondRail = Boolean(document.querySelector('[data-testid="homepage-diamond-rail"]'));
       const brokenImgs = Array.from(document.querySelectorAll('img')).filter(
         (img) => !img.complete || img.naturalWidth === 0,
       ).length;
       const hasLegacyFooter = (document.querySelector('footer')?.textContent || '').includes(
         '原・消滅都市小粉絲',
       );
+      const hasPrivateServerWord = (document.body.innerText || '').includes('私服');
       return {
         world,
         bg,
         colorSchemeMeta,
         hasDarkreaderLock,
         navLinks,
+        coopLinkText,
+        hasDiamondRail,
         brokenImgs,
         hasLegacyFooter,
+        hasPrivateServerWord,
       };
     });
 
@@ -68,6 +77,11 @@ async function main() {
     if (homeCheck.colorSchemeMeta !== 'only light')
       errors.push(`Home color-scheme meta expected "only light", got "${homeCheck.colorSchemeMeta}"`);
     if (!homeCheck.hasDarkreaderLock) errors.push('Missing <meta name="darkreader-lock"> on /');
+    if (!homeCheck.hasDiamondRail) errors.push('Missing homepage diamond rail on /');
+    if (homeCheck.coopLinkText !== '協力回歸')
+      errors.push(`Expected coop nav link "協力回歸", got "${homeCheck.coopLinkText}"`);
+    if (homeCheck.hasPrivateServerWord)
+      errors.push('Found sensitive term "私服" in public homepage text!');
     if (homeCheck.brokenImgs > 0) errors.push(`Broken images on /: ${homeCheck.brokenImgs}`);
     if (!homeCheck.hasLegacyFooter) errors.push('Footer missing 原・消滅都市小粉絲');
 
@@ -76,42 +90,49 @@ async function main() {
       errors.push(`Nav links mismatch: expected ${expectedNav.join(',')}, got ${homeCheck.navLinks.join(',')}`);
     }
 
-    // Test ?env=tutu_ps visual safety switch
-    await page.click('[data-env-btn="tutu_ps"]');
-    await page.waitForTimeout(150);
-    const tutuState = await page.evaluate(() => ({
-      search: window.location.search,
-      world: document.documentElement.dataset.world,
-      bg: getComputedStyle(document.body).backgroundColor,
-      bannerHidden: document.querySelector('[data-env-banner]')?.hasAttribute('hidden'),
-    }));
-    console.log('[verify:site] tutu_ps switch:', JSON.stringify(tutuState));
-    if (!tutuState.search.includes('env=tutu_ps') || tutuState.world !== 'nocturnal' || tutuState.bannerHidden) {
-      errors.push(`tutu_ps visual safety switch failed: ${JSON.stringify(tutuState)}`);
+    // 2. Navigate to /characters & verify Character Stage interactions (button, keyboard ArrowRight, thumb click, OST trigger)
+    await page.click('header nav a[href="/characters"]');
+    await page.waitForURL('**/characters', { timeout: 10000 });
+    await page.waitForSelector('[data-testid="character-active-name"]', { timeout: 5000 });
+
+    const char0 = (await page.textContent('[data-testid="character-active-name"]'))?.trim();
+    await page.click('[data-testid="character-next-btn"]');
+    await page.waitForTimeout(380);
+    const char1 = (await page.textContent('[data-testid="character-active-name"]'))?.trim();
+
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(380);
+    const char2 = (await page.textContent('[data-testid="character-active-name"]'))?.trim();
+
+    await page.click('[data-testid="character-thumb-taiyo"]');
+    await page.waitForTimeout(380);
+    const charTaiyo = (await page.textContent('[data-testid="character-active-name"]'))?.trim();
+
+    console.log(
+      '[verify:site] Character stage transitions:',
+      JSON.stringify({ char0, char1, char2, charTaiyo }),
+    );
+    if (char0 !== '拓也' || char1 !== '小雪' || char2 !== '極客' || charTaiyo !== '太陽') {
+      errors.push(
+        `Character stage transition mismatch: expected 拓也->小雪->極客->太陽, got ${char0}->${char1}->${char2}->${charTaiyo}`,
+      );
     }
 
-    await page.click('[data-env-btn="offline"]');
-    await page.waitForTimeout(150);
-    const backOfflineWorld = await page.evaluate(() => document.documentElement.dataset.world);
-    if (backOfflineWorld !== 'memorial') {
-      errors.push(`Expected return to memorial on offline switch, got ${backOfflineWorld}`);
-    }
-
-    // Test expandable persistent Spotify OST bar
-    await page.click('[data-testid="ost-toggle-btn"]');
-    await page.waitForSelector('iframe[src*="open.spotify.com/embed/album/1GIqIa6wwu2AnuEUpamRPA"]', {
+    // Trigger persistent Spotify OST directly from Character Stage button
+    await page.click('[data-testid="character-ost-trigger"]');
+    await page.waitForSelector('iframe[src*="open.spotify.com/embed/album/55y4z6CgNz5FO9d8nJ9qij"]', {
       timeout: 5000,
     });
     await page.evaluate(() => {
       // @ts-ignore
       window.__ostIframeRef = document.querySelector('iframe[src*="open.spotify.com/embed"]');
     });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(1200);
     const beforeNavUptime = await page.textContent('[data-testid="ost-persist-uptime"]');
 
-    // Collapse drawer and verify iframe stays mounted
+    // Collapse drawer & verify iframe stays mounted
     await page.click('[data-testid="ost-toggle-btn"]');
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(200);
     const keptMountedWhenCollapsed = await page.evaluate(
       // @ts-ignore
       () => document.querySelector('iframe[src*="open.spotify.com/embed"]') === window.__ostIframeRef,
@@ -120,34 +141,36 @@ async function main() {
       errors.push('Spotify iframe unmounted when OST bar was collapsed!');
     }
 
-    // Client-side navigation / (memorial) -> /units (nocturnal) and verify exact DOM node persistence
-    await page.click('header nav a[href="/units"]');
-    await page.waitForURL('**/units', { timeout: 10000 });
+    // 3. Navigate from /characters (memorial) -> /coop (nocturnal) via 協力回歸 button & verify DOM persistence
+    await page.click('[data-testid="nav-coop-link"]');
+    await page.waitForURL('**/coop', { timeout: 10000 });
     await page.waitForTimeout(1200);
 
-    const afterNav = await page.evaluate(() => ({
+    const afterCoopNav = await page.evaluate(() => ({
       world: document.documentElement.dataset.world,
       layout: document.querySelector('main')?.getAttribute('data-layout'),
+      bg: getComputedStyle(document.body).backgroundColor,
       sameIframeNode:
         // @ts-ignore
         document.querySelector('iframe[src*="open.spotify.com/embed"]') === window.__ostIframeRef,
       uptime: document.querySelector('[data-testid="ost-persist-uptime"]')?.textContent?.trim(),
-      brokenImgs: Array.from(document.querySelectorAll('img')).filter(
-        (img) => !img.complete || img.naturalWidth === 0,
-      ).length,
+      hasPrivateServerWord: (document.body.innerText || '').includes('私服'),
     }));
-    console.log('[verify:site] After / -> /units navigation:', JSON.stringify({ beforeNavUptime, ...afterNav }));
-    if (afterNav.world !== 'nocturnal') errors.push(`/units world expected nocturnal, got ${afterNav.world}`);
-    if (afterNav.layout !== 'utility') errors.push(`/units layout expected utility, got ${afterNav.layout}`);
-    if (!afterNav.sameIframeNode) errors.push('OST Spotify iframe did NOT persist across / -> /units navigation!');
-    if (afterNav.brokenImgs > 0) errors.push(`Broken images on /units: ${afterNav.brokenImgs}`);
+    console.log(
+      '[verify:site] After /characters -> /coop navigation:',
+      JSON.stringify({ beforeNavUptime, ...afterCoopNav }),
+    );
+    if (afterCoopNav.world !== 'nocturnal') errors.push(`/coop world expected nocturnal, got ${afterCoopNav.world}`);
+    if (afterCoopNav.layout !== 'utility') errors.push(`/coop layout expected utility, got ${afterCoopNav.layout}`);
+    if (!afterCoopNav.sameIframeNode) errors.push('OST Spotify iframe did NOT persist across /characters -> /coop!');
+    if (afterCoopNav.hasPrivateServerWord) errors.push('Found sensitive term "私服" on /coop!');
 
     if (firstPartyErrors.length > 0) {
       errors.push(...firstPartyErrors);
     }
     await context.close();
 
-    // 2. 375px Mobile Viewport overflow & world/layout checks across ALL 5 routes
+    // 4. 375px Mobile Viewport overflow & zero broken images across ALL 6 routes
     const mobileContext = await browser.newContext({ viewport: { width: 375, height: 812 } });
     const mobilePage = await mobileContext.newPage();
 
@@ -186,7 +209,7 @@ async function main() {
     for (const err of errors) console.error(`  - ${err}`);
     process.exit(1);
   }
-  console.log('[verify:site] PASS — All desktop, dual-world, ?env=tutu_ps, OST persist, and 375px mobile checks passed.');
+  console.log('[verify:site] PASS — All Wave 2 desktop, Character Stage, OST sync/persist, /coop, and 375px mobile checks passed.');
 }
 
 main();

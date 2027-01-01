@@ -1,22 +1,12 @@
 ---
-import GameAsset from '@/components/common/GameAsset.astro';
+import { CharacterStage } from '@/components/characters/CharacterStage';
 import ShowcaseLayout from '@/layouts/ShowcaseLayout.astro';
 import { BRAND } from '@/lib/brand';
 ---
 
-<ShowcaseLayout title={`角色舞台｜${BRAND.siteName}`}>
-  <section class="mx-auto w-full max-w-[840px] px-4 py-14 sm:px-6">
-    <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
-      CHARACTER SHOWCASE // WAVE 2 READY
-    </p>
-    <h1 class="mt-1 font-serif text-3xl font-bold tracking-wide text-foreground">
-      同乘者檔案｜在都市夜色中相遇的那些人
-    </h1>
-    <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-      本頁採 <code>data-world="memorial"</code> 白晝畫冊展演版型；Wave 2 將實作 15～20 位核心角色破框立繪、<code>Motion</code> 滑入動效、經典台詞卡與鍵盤／滑動輪播。
-    </p>
-    <div class="mt-8 border border-border bg-surface p-4">
-      <GameAsset id="char.takuya.full" class="mx-auto w-full max-w-[260px]" />
-    </div>
-  </section>
+<ShowcaseLayout
+  title={`角色舞台｜${BRAND.siteName}`}
+  description="《消滅都市》16 位主線核心角色舞台：同乘者檔案、經典台詞與 OST 代表曲連動。"
+>
+  <CharacterStage client:load />
 </ShowcaseLayout>

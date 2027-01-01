@@ -71,6 +71,25 @@ function buildPlaceholderSvg(slot) {
 `;
 }
 
+const CORE_CHARACTER_SLUGS = [
+  { slug: 'takuya', name: '拓也', role: '專業運輸員' },
+  { slug: 'yuki', name: '小雪', role: '唯一生還的少女' },
+  { slug: 'geek', name: '極客', role: '天才駭客' },
+  { slug: 'researcher', name: '調查員', role: '幕後情資支援者' },
+  { slug: 'soma', name: '蒼真', role: '小雪的弟弟' },
+  { slug: 'taiyo', name: '太陽', role: '失去記憶的神秘少年' },
+  { slug: 'akira', name: '明', role: '守護夥伴的熱血青年' },
+  { slug: 'keita', name: '啟太', role: '溫柔可靠的舊識' },
+  { slug: 'yui', name: '由衣', role: '追尋真相的少女' },
+  { slug: 'suzune', name: '鈴音', role: '神祕機關的監視者' },
+  { slug: 'mystery_k', name: '謎之男', role: '窺視消滅真相的幕後者' },
+  { slug: 'guren', name: '紅蓮', role: '失落世界的宿敵' },
+  { slug: 'sora', name: '小空', role: '平行世界的少女' },
+  { slug: 'honoka', name: '穗乃香', role: '懷抱執念的念靈使' },
+  { slug: 'shota', name: '翔太', role: '奔馳於廢墟的少年' },
+  { slug: 'alice', name: '艾莉絲', role: '境界之門的引路人' },
+];
+
 const SEED_ASSETS = [
   {
     id: 'hero.midnight_city',
@@ -84,16 +103,40 @@ const SEED_ASSETS = [
     label: '首頁大廳／章節過場 16:9 主視覺',
   },
   {
-    id: 'char.takuya.full',
-    slot: 'showcase_full',
+    id: 'story.diagonal_banner',
+    slot: 'story_banner',
     status: 'placeholder',
-    src: '/placeholders/showcase_full.svg',
-    alt: '拓也（專業運輸員）直式去背立繪佔位圖',
-    width: SLOT_SPECS.showcase_full.width,
-    height: SLOT_SPECS.showcase_full.height,
-    focalPoint: { x: 50, y: 25 },
-    label: '角色舞台直式立繪槽位',
+    src: '/placeholders/story_banner.svg',
+    alt: '消滅都市 斜切回憶廊過場劇照佔位圖',
+    width: SLOT_SPECS.story_banner.width,
+    height: SLOT_SPECS.story_banner.height,
+    focalPoint: { x: 50, y: 45 },
+    label: '首頁斜切暗色過場劇照槽位',
   },
+  ...CORE_CHARACTER_SLUGS.flatMap((ch) => [
+    {
+      id: `char.${ch.slug}.full`,
+      slot: 'showcase_full',
+      status: 'placeholder',
+      src: '/placeholders/showcase_full.svg',
+      alt: `${ch.name}（${ch.role}）直式去背立繪佔位圖`,
+      width: SLOT_SPECS.showcase_full.width,
+      height: SLOT_SPECS.showcase_full.height,
+      focalPoint: { x: 50, y: 24 },
+      label: `${ch.name} 角色舞台直式立繪槽位`,
+    },
+    {
+      id: `char.${ch.slug}.icon`,
+      slot: 'unit_icon',
+      status: 'placeholder',
+      src: '/placeholders/unit_icon.svg',
+      alt: `${ch.name}（${ch.role}）底部輪播頭像佔位圖`,
+      width: SLOT_SPECS.unit_icon.width,
+      height: SLOT_SPECS.unit_icon.height,
+      focalPoint: { x: 50, y: 35 },
+      label: `${ch.name} 底部輪播 1:1 頭像槽位`,
+    },
+  ]),
   {
     id: 'char.yuki.avatar',
     slot: 'dialog_avatar',

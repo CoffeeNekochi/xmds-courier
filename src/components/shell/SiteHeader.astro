@@ -11,9 +11,11 @@ function isActive(href: string): boolean {
   if (href === '/') return currentPath === '/';
   return currentPath === href || currentPath.startsWith(`${href}/`);
 }
+
+const coopActive = isActive(BRAND.coopNav.href);
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-border bg-canvas/92 backdrop-blur-md">
+<header class="sticky top-0 z-40 w-full border-b border-border bg-canvas/94 backdrop-blur-md">
   <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
     <a
       href="/"
@@ -28,7 +30,7 @@ function isActive(href: string): boolean {
       </span>
     </a>
 
-    <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-x-5">
       <nav
         aria-label="主導覽列"
         class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium sm:gap-x-5 sm:text-sm"
@@ -43,7 +45,7 @@ function isActive(href: string): boolean {
                 class:list={[
                   'relative py-1 tracking-wide transition',
                   active
-                    ? 'text-foreground font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-primary'
+                    ? 'font-semibold text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-primary'
                     : 'text-muted-foreground hover:text-foreground',
                 ]}
               >
@@ -54,103 +56,26 @@ function isActive(href: string): boolean {
         }
       </nav>
 
-      <div
-        role="group"
-        aria-label="版本環境切換"
-        data-env-switcher
-        class="flex shrink-0 items-center border border-border-strong/50 text-[11px] font-mono"
+      <a
+        href={BRAND.coopNav.href}
+        aria-current={coopActive ? 'page' : undefined}
+        data-testid="nav-coop-link"
+        class:list={[
+          'inline-flex shrink-0 items-center gap-1.5 rounded-none border px-2.5 py-1 text-xs font-medium tracking-wider transition',
+          coopActive
+            ? 'border-heritage bg-heritage text-[#171717] font-semibold'
+            : 'border-border-strong/60 bg-surface text-foreground hover:border-heritage hover:bg-ink-block hover:text-ost-text',
+        ]}
       >
-        <button
-          type="button"
-          data-env-btn="offline"
-          class="cursor-pointer px-2 py-1 transition"
-        >
-          離線原版
-        </button>
-        <button
-          type="button"
-          data-env-btn="tutu_ps"
-          class="cursor-pointer border-l border-border-strong/50 px-2 py-1 transition"
-        >
-          兔兔私服
-        </button>
-      </div>
+        <span
+          aria-hidden="true"
+          class:list={[
+            'inline-block h-1.5 w-1.5 rotate-45',
+            coopActive ? 'bg-[#171717]' : 'bg-heritage',
+          ]}
+        />
+        {BRAND.coopNav.label}
+      </a>
     </div>
   </div>
-
-  <!-- Visual safety banner shown only when ?env=tutu_ps is active -->
-  <div
-    data-env-banner
-    hidden
-    class="w-full border-t border-heritage/40 bg-ink-block px-4 py-1 text-center font-mono text-[11px] tracking-wide text-heritage"
-  >
-    [兔兔私服檢視模式 · ?env=tutu_ps] 已自動鎖定深夜防呆視角，與官方離線原版資料區隔
-  </div>
 </header>
-
-<script>
-  function syncEnvUI() {
-    const params = new URLSearchParams(window.location.search);
-    const env = params.get('env') === 'tutu_ps' ? 'tutu_ps' : 'offline';
-    const root = document.documentElement;
-    const defaultWorld = root.dataset.defaultWorld || 'memorial';
-    const effectiveWorld = env === 'tutu_ps' ? 'nocturnal' : defaultWorld;
-    root.dataset.world = effectiveWorld;
-
-    const banner = document.querySelector<HTMLElement>('[data-env-banner]');
-    if (banner) {
-      banner.hidden = env !== 'tutu_ps';
-    }
-
-    document.querySelectorAll<HTMLButtonElement>('[data-env-btn]').forEach((btn) => {
-      const targetEnv = btn.dataset.envBtn;
-      const isSelected = targetEnv === env;
-      btn.setAttribute('aria-pressed', String(isSelected));
-      btn.classList.toggle('bg-primary', isSelected && targetEnv === 'offline');
-      btn.classList.toggle('text-primary-foreground', isSelected && targetEnv === 'offline');
-      btn.classList.toggle('bg-heritage', isSelected && targetEnv === 'tutu_ps');
-      btn.classList.toggle('text-[#171717]', isSelected && targetEnv === 'tutu_ps');
-      btn.classList.toggle('font-semibold', isSelected);
-      btn.classList.toggle('text-muted-foreground', !isSelected);
-    });
-
-    // Preserve ?env=tutu_ps on internal navigation links
-    document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((link) => {
-      const rawHref = link.getAttribute('href');
-      if (!rawHref || rawHref.startsWith('//')) return;
-      const url = new URL(rawHref, window.location.origin);
-      if (env === 'tutu_ps') {
-        url.searchParams.set('env', 'tutu_ps');
-      } else {
-        url.searchParams.delete('env');
-      }
-      link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
-    });
-  }
-
-  function bindEnvButtons() {
-    document.querySelectorAll<HTMLButtonElement>('[data-env-btn]').forEach((btn) => {
-      if (btn.dataset.bound === 'true') return;
-      btn.dataset.bound = 'true';
-      btn.addEventListener('click', () => {
-        const nextEnv = btn.dataset.envBtn === 'tutu_ps' ? 'tutu_ps' : 'offline';
-        const url = new URL(window.location.href);
-        if (nextEnv === 'tutu_ps') {
-          url.searchParams.set('env', 'tutu_ps');
-        } else {
-          url.searchParams.delete('env');
-        }
-        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
-        syncEnvUI();
-      });
-    });
-  }
-
-  const initHeaderEnv = () => {
-    bindEnvButtons();
-    syncEnvUI();
-  };
-
-  initHeaderEnv();
-  document.addEventListener('astro:after-swap', initHeaderEnv);
-</script>

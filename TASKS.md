@@ -48,8 +48,8 @@
     - LAST ALBUM 2020（Bilibili）：`https://www.bilibili.com/video/BV1H3411N7zX/`
   - **防機器人社群入口＋無登入勘誤表單**：**嚴禁**在公開頁面或 Git 放置 LINE 群組直接邀請連結（防廣告機器人）；M1 改設計無登入勘誤與入群申請表單或審批中轉流程。
   - **全域導覽與非營利頁尾**（含 `原・消滅都市小粉絲` 與 `<meta name="darkreader-lock" />`）。
-- [ ] **M1-3 [軌道 C1] 首頁大廳（`/`）**：白晝畫冊紀念館（`data-world="memorial"`、`ShowcaseLayout` 滿版構圖）、五大入口分流、最新補完日誌與防機器人社群聯絡入口。
-- [ ] **M1-4 [軌道 C2] 主線核心角色舞台（`/characters`）**：15～20 位核心劇情角色檔案、等比例佔位剪影破框立繪、`Motion` `AnimatePresence` 切換動效、經典台詞卡、鍵盤 `←`/`→` 與手機左右滑動輪播、連動 OST 播放代表主題曲。
+- [x] **M1-3 [軌道 C1] 首頁大廳（`/`）**：白晝畫冊紀念館（`data-world="memorial"`、`ShowcaseLayout` 滿版構圖）、右側機械齒輪浮水印、斜切暗色過場＋跨縫直書玫瑰薰衣草絲帶、右側 `45°` 菱形導覽點、五大入口分流（含 `/coop` 協力回歸）、最新補完日誌與防機器人社群聯絡入口。
+- [x] **M1-4 [軌道 C2] 主線核心角色舞台（`/characters`）**：16 位核心劇情角色檔案、等比例佔位剪影破框立繪、`Motion` `AnimatePresence` 切換動效、經典台詞反白條、鍵盤 `←`/`→` 與手機左右滑動輪播、一鍵連動常駐 OST 電臺。
 - [ ] **M1-5 [軌道 C3] 互動式劇情整理（`/story/*`）**（依賴 M1-1, M1-2）：互動章節時間軸、仿遊戲視覺對話卡片、專有名詞 Hover Card、防雷進度濾鏡（Spoiler Guard）與章節 BGM 連動。
 - [ ] **M1-6 [軌道 C4] 新手與回鍋教學（`/guide/*`）**：日文離線版／兔兔私服雙路線分流、日文介面翻譯小抄、核心機制圖卡與 `localStorage` 開荒 Checklist。
 - [ ] **M1-7 [匯流驗收] 建立 `verify-site` Skill 與實證測試**：以本地 Playwright 驗證 375px 手機版無橫向捲軸、跨頁 OST 不斷音、`verify_assets.mjs` 與 Zod 全綠。

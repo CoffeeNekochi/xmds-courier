@@ -1,89 +1,348 @@
 ---
 import GameAsset from '@/components/common/GameAsset.astro';
+import GearWatermark from '@/components/home/GearWatermark.astro';
+import { SectionRail } from '@/components/home/SectionRail';
 import { MotionReveal } from '@/components/motion/MotionReveal';
+import rescuedIndex from '@/data/rescued-index.json';
 import ShowcaseLayout from '@/layouts/ShowcaseLayout.astro';
 import { BRAND } from '@/lib/brand';
+import { COMMUNITY_CONFIG } from '@/lib/community';
+
+const rescuedCount = rescuedIndex.pages.length;
+
+const PORTALS = [
+  ...BRAND.nav.map((item, index) => ({
+    code: `0${index + 1}`,
+    label: item.label,
+    href: item.href,
+    subtitle: item.subtitle,
+    worldLabel: index < 2 ? 'MEMORIAL' : 'NOCTURNAL',
+  })),
+  {
+    code: '05',
+    label: BRAND.coopNav.label,
+    href: BRAND.coopNav.href,
+    subtitle: BRAND.coopNav.subtitle,
+    worldLabel: 'NOCTURNAL',
+  },
+];
+
+const DISPATCH_LOGS = [
+  {
+    date: 'M1 · WAVE 2',
+    tag: 'SHOWCASE',
+    title: '白晝畫冊首頁大廳與 16 位主線核心角色舞台正式開幕',
+    detail: '支援破框立繪滑入動效、經典台詞反白條、鍵盤／手機滑動輪播與 OST 電臺一鍵連動。',
+  },
+  {
+    date: 'M1 · WAVE 1',
+    tag: 'ARCHIVE',
+    title: `舊站「消滅都市小粉絲」${rescuedCount} 頁史料搶救完成`,
+    detail: '完整收錄主線時間線、新手／技能／神器／魂體攻略，以及下田製作總監親筆 12 篇《動畫の信》。',
+  },
+  {
+    date: 'M1 · WAVE 1',
+    tag: 'AUDIO',
+    title: '深夜車載 OST 常駐電臺上線（Spotify 官方專輯跨頁不斷線）',
+    detail: '鎖定 #171717 視覺錨點與 Astro transition:persist，切換白晝與深夜頁面不中斷播放。',
+  },
+];
 ---
 
 <ShowcaseLayout title={BRAND.siteName}>
-  <!-- Full-bleed Memorial Editorial Hero bridge (expanded to full artwork showcase in Wave 2) -->
-  <section class="relative w-full overflow-hidden border-b border-border bg-canvas">
-    <div class="relative min-h-[72svh] w-full">
+  <SectionRail client:idle />
+
+  <!-- 00 · Full-Bleed Edge-to-Edge Editorial Hero (min-h-[92svh]) -->
+  <section id="hero" class="relative w-full overflow-hidden border-b border-border-strong bg-[#141414]">
+    <div class="relative min-h-[90svh] w-full">
       <GameAsset
         id="hero.midnight_city"
         loading="eager"
-        class="h-[72svh] w-full object-cover"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover"
       />
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0"
         style="background: var(--hero-scrim);"
       />
-      <div class="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-end px-4 pb-12 sm:px-6 sm:pb-16">
-        <MotionReveal client:idle className="max-w-2xl space-y-4">
-          <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-white/85">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/45 to-transparent"
+      />
+
+      <!-- Editorial vertical accent ribbon on desktop left margin -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute left-6 top-10 hidden items-center gap-3 md:flex"
+      >
+        <span
+          class="px-2 py-4 font-serif text-xs font-bold tracking-[0.3em] text-white"
+          style="writing-mode: vertical-rl; background: linear-gradient(30deg, #D99EAE 1%, #AB8BC4 100%);"
+        >
+          消滅都市・深夜運輸屋
+        </span>
+      </div>
+
+      <div class="relative z-10 mx-auto flex min-h-[90svh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-8 sm:pb-20">
+        <MotionReveal client:idle className="max-w-2xl space-y-5">
+          <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-white/85">
             {BRAND.hero.enSubtitle}
           </p>
-          <h1 class="font-serif text-3xl font-bold leading-tight tracking-[0.06em] text-white sm:text-5xl">
+          <h1 class="font-serif text-3xl font-bold leading-[1.2] tracking-[0.06em] text-white sm:text-5xl lg:text-6xl">
             {BRAND.hero.headline}
           </h1>
-          <p class="max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+          <p class="max-w-xl text-sm leading-[1.8] text-white/90 sm:text-base">
             {BRAND.hero.lead}
           </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="/characters"
+              class="inline-flex items-center gap-2 rounded-none border border-white bg-white px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#141414] transition hover:bg-[#141414] hover:text-white sm:text-sm"
+            >
+              進入角色舞台
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/story"
+              class="inline-flex items-center gap-2 rounded-none border border-white/70 bg-black/35 px-6 py-3 text-xs font-medium tracking-[0.12em] text-white backdrop-blur-xs transition hover:border-white hover:bg-white/15 sm:text-sm"
+            >
+              探索行車航線紀錄
+            </a>
+          </div>
         </MotionReveal>
+
+        <div class="mt-10 flex items-center justify-between border-t border-white/25 pt-4 font-mono text-[11px] tracking-[0.18em] text-white/75">
+          <span>{BRAND.legacySubtitle} · ARCHIVE REBORN</span>
+          <a href="#archive" class="transition hover:text-white">SCROLL ↓</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Central editorial column on pure white paper canvas (#FFFFFF) -->
-  <section class="mx-auto w-full max-w-[840px] px-4 py-14 sm:px-6">
-    <div class="mb-8 flex items-end justify-between border-b border-border-strong pb-3">
-      <div>
-        <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
-          ARCHIVE INDEX // M1 WAVE 1 SHELL READY
-        </p>
-        <h2 class="mt-1 font-serif text-2xl font-bold tracking-wide text-foreground">
-          白晝紀念館 × 深夜工具入口
-        </h2>
-      </div>
-      <span class="font-mono text-xs text-muted-foreground">04 SECTIONS</span>
-    </div>
+  <!-- 01 · Pure White Paper Gallery + Edge-Hugging Mechanical Gear Watermark -->
+  <section id="archive" class="relative w-full overflow-hidden bg-canvas py-16 sm:py-24">
+    <GearWatermark class="absolute -right-24 top-8 h-[360px] w-[360px] sm:-right-16 sm:h-[460px] sm:w-[460px]" />
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div class="divide-y divide-border-strong border-y border-border-strong">
+    <div class="relative z-10 mx-auto w-full max-w-[840px] px-4 sm:px-6">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-2 border-b border-border-strong pb-3">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
+            01 // ARCHIVE INFORMATION
+          </p>
+          <h2 class="mt-1 font-serif text-2xl font-bold tracking-[0.06em] text-foreground sm:text-3xl">
+            紀念館檔案總覽與五大入口
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-muted-foreground">MEMORIAL EDITION</span>
+      </div>
+
+      <!-- Minimal 1px solid #1C1C1C 2-column editorial spec table (no outer box) -->
+      <dl class="mb-14 divide-y divide-border-strong border-y border-border-strong text-sm">
+        <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+          <dt class="font-mono text-xs tracking-wider uppercase text-muted-foreground">
+            站點定位
+          </dt>
+          <dd class="font-medium text-foreground">
+            《消滅都市》非官方、非營利繁體中文數位紀念館與離線版查表工具站
+          </dd>
+        </div>
+        <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+          <dt class="font-mono text-xs tracking-wider uppercase text-muted-foreground">
+            承接脈絡
+          </dt>
+          <dd class="text-foreground">
+            承接舊站「{BRAND.legacySubtitle}」，已搶救 {rescuedCount} 頁史料與下田總監 12 篇《動畫の信》
+          </dd>
+        </div>
+        <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+          <dt class="font-mono text-xs tracking-wider uppercase text-muted-foreground">
+            雙世界視角
+          </dt>
+          <dd class="text-foreground">
+            回憶展演採白晝畫冊（Memorial）；圖鑑攻略與協力回歸專區採深夜運輸屋（Nocturnal）
+          </dd>
+        </div>
+      </dl>
+
+      <!-- Five-Portal Editorial Directory -->
+      <div class="mb-3 flex items-center justify-between font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
+        <span>DIRECTORY · FIVE PORTALS</span>
+        <span>05 ROUTES</span>
+      </div>
+      <div class="divide-y divide-border-strong border-y border-border-strong bg-canvas/90">
         {
-          BRAND.nav.map((item, idx) => (
+          PORTALS.map((portal) => (
             <a
-              href={item.href}
-              class="group flex items-center justify-between gap-4 py-4 transition hover:bg-surface"
+              href={portal.href}
+              class="group flex items-center justify-between gap-4 px-2 py-5 transition hover:bg-surface sm:px-4"
             >
-              <div class="min-w-0 px-2">
-                <p class="font-mono text-[11px] text-muted-foreground">
-                  0{idx + 1} · {item.href}
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                  <span class="font-semibold text-foreground">{portal.code}</span>
+                  <span>/</span>
+                  <span>{portal.worldLabel}</span>
+                </div>
+                <p class="mt-1 font-serif text-xl font-bold tracking-[0.06em] text-foreground transition group-hover:translate-x-1">
+                  {portal.label}
                 </p>
-                <p class="mt-0.5 font-serif text-lg font-bold tracking-wide text-foreground group-hover:translate-x-1 transition">
-                  {item.label}
+                <p class="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {portal.subtitle}
                 </p>
-                <p class="mt-1 text-xs text-muted-foreground">{item.subtitle}</p>
               </div>
-              <span class="shrink-0 pr-2 font-mono text-sm text-foreground transition group-hover:translate-x-1">
+              <span
+                aria-hidden="true"
+                class="shrink-0 font-mono text-base text-foreground transition group-hover:translate-x-1.5"
+              >
                 →
               </span>
             </a>
           ))
         }
       </div>
+    </div>
+  </section>
 
-      <figure class="border border-border bg-surface p-3">
-        <GameAsset
-          id="char.takuya.full"
-          loading="lazy"
-          class="mx-auto w-full max-w-[260px]"
-        />
-        <figcaption class="mt-2 border-t border-border pt-2 font-mono text-[11px] text-muted-foreground">
-          slot: showcase_full (1024×1440) · Wave 2 角色舞台立繪佔位
-        </figcaption>
-      </figure>
+  <!-- 02 · Official WFS Diagonal Dark Slice + Cross-Seam Vertical Dusk-Rose->Lavender Ribbon -->
+  <section id="interlude" class="relative w-full bg-canvas py-6 sm:py-10">
+    <!-- Signature Vertical Ribbon crossing the white-to-dark diagonal seam -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute right-6 top-0 z-20 px-2.5 py-5 shadow-md sm:right-14 lg:right-24"
+      style="background: linear-gradient(30deg, #D99EAE 1%, #AB8BC4 100%); writing-mode: vertical-rl;"
+    >
+      <span class="font-serif text-sm font-bold tracking-[0.28em] text-white sm:text-base">
+        失われた都市の記憶
+      </span>
+    </div>
+
+    <div
+      class="relative w-full overflow-hidden bg-[#141414] py-20 text-[#F0F2F5] sm:py-28"
+      style="clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);"
+    >
+      <GameAsset
+        id="story.diagonal_banner"
+        loading="lazy"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-6 h-px bg-white/30"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-6 h-px bg-white/30"
+      />
+
+      <div class="relative z-10 mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 px-4 sm:px-8 md:grid-cols-[minmax(0,1fr)_320px]">
+        <div class="space-y-6 pr-8 sm:pr-0">
+          <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#F28FA9]">
+            02 // CHARACTER STAGE PREVIEW
+          </p>
+          <h2 class="font-serif text-2xl font-bold leading-snug tracking-[0.06em] text-white sm:text-4xl">
+            同乘者檔案｜在都市夜色中相遇的那些人
+          </h2>
+
+          <!-- Official dark-world inverted quote strip (#F5F6F8 paper strip + #141414 Mincho text) -->
+          <blockquote class="inline-block border-l-4 border-[#F28FA9] bg-[#F5F6F8] px-4 py-3 font-serif text-sm font-bold leading-relaxed text-[#141414] sm:text-base">
+            「不管前方是什麼樣的消滅，我的工作就是把委託人送到目的地。」
+          </blockquote>
+
+          <p class="max-w-xl text-sm leading-[1.8] text-[#B5BDC9]">
+            從專業運輸員拓也、唯一生還的少女小雪，到極客、調查員、蒼真與太陽——角色舞台收錄 16 位核心主線人物檔案、經典台詞與 OST 代表曲連動，並於 M2 無縫升級為高解析去背立繪。
+          </p>
+
+          <div class="pt-1">
+            <a
+              href="/characters"
+              class="inline-flex items-center gap-3 rounded-none border border-white bg-white px-6 py-3 text-xs font-bold tracking-[0.16em] text-[#141414] transition hover:bg-transparent hover:text-white sm:text-sm"
+            >
+              開啟 16 位核心角色舞台
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="mx-auto w-full max-w-[280px] border border-white/30 bg-black/50 p-2">
+          <GameAsset
+            id="char.takuya.full"
+            loading="lazy"
+            class="w-full"
+          />
+          <figcaption class="mt-2 flex items-center justify-between border-t border-white/15 pt-2 font-mono text-[10px] tracking-wider text-[#B5BDC9]">
+            <span>01 · TAKUYA</span>
+            <span>SHOWCASE_FULL</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Pure White Paper Canvas: Latest Archive Log & Anti-Bot Community Notice -->
+  <section id="dispatch" class="relative w-full overflow-hidden bg-canvas py-16 sm:py-24">
+    <div class="mx-auto w-full max-w-[840px] px-4 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-2 border-b border-border-strong pb-3">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
+            03 // ARCHIVE DISPATCH LOG
+          </p>
+          <h2 class="mt-1 font-serif text-2xl font-bold tracking-[0.06em] text-foreground sm:text-3xl">
+            最新補完日誌
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-muted-foreground">M1 PROGRESS</span>
+      </div>
+
+      <ol class="divide-y divide-border-strong border-y border-border-strong">
+        {
+          DISPATCH_LOGS.map((log) => (
+            <li class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6">
+              <div class="flex items-center gap-2 font-mono text-[11px] sm:flex-col sm:items-start sm:gap-1">
+                <span class="font-semibold text-foreground">{log.date}</span>
+                <span class="border border-border-strong px-1.5 py-0.5 text-[10px] tracking-widest text-muted-foreground">
+                  {log.tag}
+                </span>
+              </div>
+              <div>
+                <h3 class="font-serif text-base font-bold text-foreground sm:text-lg">
+                  {log.title}
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  {log.detail}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <!-- Full-width sharp charcoal CTA & anti-bot community callout -->
+      <div class="mt-12 border border-border-strong bg-surface p-6 sm:p-8">
+        <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
+          COMMUNITY DESK · ANTI-BOT PROTECTED
+        </p>
+        <h3 class="mt-2 font-serif text-xl font-bold text-foreground">
+          舊站搬遷承接與玩家資料勘誤
+        </h3>
+        <p class="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+          {COMMUNITY_CONFIG.antiBotNotice}
+        </p>
+        <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <a
+            href="/characters"
+            class="flex items-center justify-center border border-primary bg-primary px-5 py-3 text-xs font-bold tracking-[0.16em] text-primary-foreground transition hover:bg-primary-hover"
+          >
+            前往角色舞台（16 位核心角色） →
+          </a>
+          <a
+            href="/coop"
+            class="flex items-center justify-center border border-border-strong bg-canvas px-5 py-3 text-xs font-bold tracking-[0.14em] text-foreground transition hover:bg-ink-block hover:text-ost-text"
+          >
+            前往協力回歸與社群聯絡專區 →
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </ShowcaseLayout>

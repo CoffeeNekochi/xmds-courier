@@ -1,17 +1,17 @@
 export type WorldTheme = 'memorial' | 'nocturnal';
-export type EnvMode = 'offline' | 'tutu_ps';
+export type EnvMode = 'offline' | 'coop';
 
 export function parseEnvMode(raw: string | null | undefined): EnvMode {
-  return raw === 'tutu_ps' ? 'tutu_ps' : 'offline';
+  return raw === 'coop' || raw === 'tutu_ps' ? 'coop' : 'offline';
 }
 
 /**
  * Resolve effective world theme according to BRAND.md §2.3:
  * - Default world is determined by route purpose (memorial vs nocturnal).
- * - Whenever ?env=tutu_ps is active, force `nocturnal` as a visual safety cue
- *   so players never confuse private server overrides with offline baseline data.
+ * - When coop overlay query (?env=coop or legacy ?env=tutu_ps) is active,
+ *   switch to `nocturnal` as a visual safety cue separating baseline vs coop data.
  */
 export function resolveWorld(defaultWorld: WorldTheme, env: EnvMode): WorldTheme {
-  if (env === 'tutu_ps') return 'nocturnal';
+  if (env === 'coop') return 'nocturnal';
   return defaultWorld;
 }

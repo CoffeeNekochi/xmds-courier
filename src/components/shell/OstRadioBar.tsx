@@ -16,7 +16,21 @@ export function OstRadioBar() {
     const timer = window.setInterval(() => {
       setSessionSeconds((prev) => prev + 1);
     }, 1000);
-    return () => window.clearInterval(timer);
+
+    const onExternalOpen = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ albumId?: string }>).detail;
+      if (detail?.albumId && EMBEDDABLE_OST_ALBUMS.some((a) => a.id === detail.albumId)) {
+        setActiveId(detail.albumId);
+      }
+      setHasOpened(true);
+      setExpanded(true);
+    };
+
+    window.addEventListener('xmds:ost-open', onExternalOpen);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('xmds:ost-open', onExternalOpen);
+    };
   }, []);
 
   const handleToggle = () => {

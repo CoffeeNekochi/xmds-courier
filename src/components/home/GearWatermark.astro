@@ -1,0 +1,36 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class:list={['pointer-events-none select-none overflow-hidden', className]}
+>
+  <svg
+    viewBox="0 0 420 420"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="h-full w-full text-watermark"
+  >
+    <g stroke="currentColor" stroke-width="1.5">
+      <circle cx="260" cy="210" r="158" stroke-dasharray="14 8" />
+      <circle cx="260" cy="210" r="136" />
+      <circle cx="260" cy="210" r="96" stroke-dasharray="6 6" />
+      <circle cx="260" cy="210" r="52" />
+      <circle cx="260" cy="210" r="18" />
+      <line x1="260" y1="30" x2="260" y2="390" />
+      <line x1="80" y1="210" x2="420" y2="210" />
+      <line x1="133" y1="83" x2="387" y2="337" />
+      <line x1="133" y1="337" x2="387" y2="83" />
+      <circle cx="102" cy="112" r="58" stroke-dasharray="10 6" />
+      <circle cx="102" cy="112" r="36" />
+      <circle cx="102" cy="112" r="12" />
+      <line x1="102" y1="54" x2="102" y2="170" />
+      <line x1="44" y1="112" x2="160" y2="112" />
+    </g>
+  </svg>
+</div>
