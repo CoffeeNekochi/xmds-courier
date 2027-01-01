@@ -2,7 +2,7 @@
 
 本檔案為所有 AI Agents 在本專案（`D:\Project\Xmds`）作業的最高指令。
 - 產品規格書：`SPEC.md`（v1.2）
-- 品牌與文案定案：`BRAND.md`（所有對外站名、SEO 簡介、副標與微文案以本檔為準）
+- 品牌與視覺設計定案：`BRAND.md`（**凡涉及 UI 與版面開發的新對話，皆須先讀取 `BRAND.md`**；所有對外站名、文案、雙世界主題 Design Tokens 與 UI 分工規約以本檔為準）
 - 工具鏈背景：`AGENTS_TOOLCHAIN.md`
 - 當前開發進度：`TASKS.md`
 
@@ -26,6 +26,7 @@
   1. `ShowcaseLayout`（全螢幕官網展演版型）：用於首頁大廳、`/characters`、劇情章節過場；移除傳統側邊欄。
   2. `UtilityLayout`（高密度實用工具版型）：用於 `/units/*`、`/guide/*`、`/tools/*`。
 - **跨頁常駐殼層**：兩套版型皆載入 Astro `<ClientRouter />`，底部常駐槽掛載 `transition:persist`，確保 OST 電臺跨頁切換不斷線。
+- **UI 與版面開工必讀**：**凡涉及 UI 與版面開發的新對話，皆須先讀取 `BRAND.md`**，嚴格遵守雙世界主題 Design Tokens（`src/styles/global.css`：首頁與回憶廊採白晝畫冊 `data-theme="light"`，私服環境與深夜工具採暗色 `data-theme="dark"`）、反 AI 紫藍漸層禁令與半開放分工（`UtilityLayout` 按需使用綁定主題變數的 `shadcn/ui` 與 `src/lib/cn.ts`；`ShowcaseLayout` 禁止套用公版 `shadcn/ui` 卡片排版）。
 - **品牌文案紀律**：主導覽列按鈕維持直白功能名稱（角色舞台、劇情整理、雙語圖鑑、新手教學），「深夜運輸屋」主題僅用於副標與氛圍文案（參照 `BRAND.md`）。
 - **查證最新語法**：涉及 Astro `<ClientRouter />`、Tailwind v4、`motion`、TanStack Table API 時，優先使用 **Context7 MCP** 查閱官方最新文件，避免寫入過時語法。
 

@@ -1,22 +1,262 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: dark;
-}
+/*
+ * Design Tokens SSOT —《消滅都市｜深夜運輸屋》(xmds-courier)
+ * 雙世界主題架構（白晝畫冊紀念館 Light Mode × 深夜私服／工具 Dark Mode）
+ * 完整品牌規範、萃取依據與禁令請見根目錄 BRAND.md。
+ */
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  overflow-x: clip;
-  background-color: #070b14;
-  color: #e2e8f0;
-  font-family:
+/* 跨主題共用字體、銳角與狀態基礎 */
+:root {
+  --radius: 0px;
+  --radius-control: 2px;
+
+  --font-sans-stack:
     "Noto Sans TC",
     "PingFang TC",
     "Microsoft JhengHei",
     system-ui,
     -apple-system,
     sans-serif;
+  --font-serif-stack:
+    "Noto Serif TC",
+    "Shippori Mincho",
+    "Songti TC",
+    "PMingLiU",
+    serif;
+  --font-mono-stack:
+    "JetBrains Mono",
+    "Cascadia Mono",
+    ui-monospace,
+    SFMono-Regular,
+    monospace;
+
+  --status-destructive: #e85d5d;
+  --accent-heritage: #f28fa9;
+  --accent-ribbon-from: #d99eae;
+  --accent-ribbon-to: #ab8bc4;
+
+  /* 跨主題不變的底部常駐 OST 電臺錨點（防止 transition:persist 跨頁閃爍） */
+  --ost-shell-bg: #171717;
+  --ost-shell-text: #f0f2f5;
+  --ost-shell-muted: #a2a2a2;
+  --ost-shell-border: rgba(255, 255, 255, 0.12);
+  --ost-shell-accent: #f28fa9;
+
+  /* Hero 淺色漸層／亮部畫面文字保底微暗遮罩 */
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgba(17, 20, 28, 0.18) 0%,
+    rgba(17, 20, 28, 0.56) 100%
+  );
+}
+
+/*
+ * Theme A｜白晝畫冊紀念館（Light Editorial）
+ * 適用：首頁大廳（/）與回憶廊（/characters、/story/*）
+ * 來源：project-shoumetsu.wrightflyer.net/updates/ 實測 CSS + light-design 截圖
+ */
+:root,
+:root[data-theme="light"],
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 背景與表面階層 */
+  --bg-canvas: #ffffff;
+  --bg-surface: #f7f7f9;
+  --bg-elevated: #efeff3;
+  --bg-ink-block: #171717;
+  --bg-watermark: #eae8f2;
+  --surface-quote: #1c1c1c;
+
+  /* 文字階層（WCAG AA–AAA） */
+  --text-primary: #1c1c1c;
+  --text-secondary: #333333;
+  --text-muted: #6e6c76;
+  --text-on-quote: #ffffff;
+
+  /* 強調色與邊線 */
+  --accent-primary: #1c1c1c;
+  --accent-primary-hover: #303038;
+  --accent-primary-foreground: #ffffff;
+  --accent-flare: #c77b62;
+  --border-subtle: #d8d8de;
+  --border-strong: #1c1c1c;
+  --border-hairline: rgba(255, 255, 255, 0.85);
+  --shadow-elevation: 0 10px 60px rgba(23, 25, 34, 0.15);
+
+  /* 五屬性專用色（白底高辨識度） */
+  --attr-fire: #d64545;
+  --attr-water: #2b86cc;
+  --attr-wood: #2f9668;
+  --attr-light: #c49014;
+  --attr-dark: #7d5cd6;
+
+  /* shadcn/ui 語意變數對應 */
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-canvas);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--accent-primary-foreground);
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--bg-elevated);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--status-destructive);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-subtle);
+  --input: var(--border-strong);
+  --ring: var(--accent-primary);
+}
+
+/*
+ * Theme B｜深夜運輸屋・私服與工具（Dark Nocturnal）
+ * 適用：兔兔私服（?env=tutu_ps 自動切換防呆）與高密度查表工具（/units/*、/guide/*、/tools/*）
+ * 來源：官方主站暗色電影版截圖 + /updates/ 深色玻璃與頁尾層
+ */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 背景與表面階層 */
+  --bg-canvas: #111317;
+  --bg-surface: #181b20;
+  --bg-elevated: #22262d;
+  --bg-ink-block: #141414;
+  --bg-watermark: rgba(255, 255, 255, 0.04);
+  --surface-quote: #f5f6f8;
+
+  /* 文字階層（WCAG AA–AAA） */
+  --text-primary: #f0f2f5;
+  --text-secondary: #b5bdc9;
+  --text-muted: #828b98;
+  --text-on-quote: #141414;
+
+  /* 強調色與邊線（禁 AI 紫藍漸層） */
+  --accent-primary: #6cc4e0;
+  --accent-primary-hover: #8ad4ec;
+  --accent-primary-foreground: #0e1318;
+  --accent-flare: #e5987b;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --border-hairline: rgba(255, 255, 255, 0.55);
+  --shadow-elevation: 0 12px 48px rgba(0, 0, 0, 0.45);
+
+  /* 五屬性專用色（降飽和夜覽友善） */
+  --attr-fire: #e85d5d;
+  --attr-water: #4da6e8;
+  --attr-wood: #52b788;
+  --attr-light: #e9c46a;
+  --attr-dark: #a78bfa;
+
+  /* shadcn/ui 語意變數對應 */
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--accent-primary-foreground);
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-elevated);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--bg-elevated);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--status-destructive);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-subtle);
+  --input: var(--border-strong);
+  --ring: var(--accent-primary);
+}
+
+@theme inline {
+  /* 品牌表面與文字 */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ink-block: var(--bg-ink-block);
+  --color-watermark: var(--bg-watermark);
+  --color-quote: var(--surface-quote);
+  --color-quote-foreground: var(--text-on-quote);
+
+  /* shadcn/ui 標準語意色 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* 品牌輔助強調與邊線 */
+  --color-primary-hover: var(--accent-primary-hover);
+  --color-flare: var(--accent-flare);
+  --color-heritage: var(--accent-heritage);
+  --color-ribbon-from: var(--accent-ribbon-from);
+  --color-ribbon-to: var(--accent-ribbon-to);
+  --color-border-strong: var(--border-strong);
+  --color-hairline: var(--border-hairline);
+
+  /* 常駐 OST 電臺跨主題鎖定色 */
+  --color-ost-bg: var(--ost-shell-bg);
+  --color-ost-text: var(--ost-shell-text);
+  --color-ost-muted: var(--ost-shell-muted);
+  --color-ost-border: var(--ost-shell-border);
+  --color-ost-accent: var(--ost-shell-accent);
+
+  /* 五屬性專用色 */
+  --color-attr-fire: var(--attr-fire);
+  --color-attr-water: var(--attr-water);
+  --color-attr-wood: var(--attr-wood);
+  --color-attr-light: var(--attr-light);
+  --color-attr-dark: var(--attr-dark);
+
+  /* 字體與銳利圓角 */
+  --font-sans: var(--font-sans-stack);
+  --font-serif: var(--font-serif-stack);
+  --font-mono: var(--font-mono-stack);
+  --radius-none: 0px;
+  --radius-control: var(--radius-control);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans-stack);
+  }
+
+  ::selection {
+    background-color: rgba(217, 158, 174, 0.35);
+    color: var(--text-primary);
+  }
+
+  [data-theme="dark"] ::selection {
+    background-color: rgba(108, 196, 224, 0.28);
+    color: var(--text-primary);
+  }
 }
